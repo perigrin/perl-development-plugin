@@ -23,8 +23,9 @@ use 5.020;
 use warnings;
 ```
 
-`use 5.020` enables `strict` and `signatures` (experimental on 5.20-5.34).
-If you use signatures on < 5.36, add `no warnings 'experimental::signatures'`.
+`use 5.020` enables `strict`. It does not enable signatures. If you use
+signatures on < 5.36, add `use feature 'signatures'` and
+`no warnings 'experimental::signatures'`.
 
 ## Design Principles
 
@@ -33,7 +34,7 @@ If you use signatures on < 5.36, add `no warnings 'experimental::signatures'`.
 - **Test2::V0 is acceptable.** It is not a core module, but it supports Perl
   5.8.1+.
 - **Feature::Compat::Class is the option for class syntax.** It works on 5.14+ with the
-  Object::Pad polyfill. Use it only for < 5.38 targets. 5.40+ should use native
+  Object::Pad polyfill. Use it only for < 5.40 targets. 5.40+ should use native
   class.
 - **Prefer core modules**, for example `Scalar::Util`, `List::Util`, `File::Spec`,
   `File::Path`, `JSON::PP`, `HTTP::Tiny`, `Getopt::Long`
@@ -103,7 +104,7 @@ dependencies.
 - **Dist::Zilla** has many features and many plugins. Its configuration is in `dist.ini`.
 - **Minilla** is minimal and prefers convention to configuration. Its configuration is in `minil.toml`.
 - **ExtUtils::MakeMaker** is a core module and has maximum compatibility.
-- **Module::Build** is core (deprecated in newer Perls).
+- **Module::Build** is not a core module after 5.20. Do not select it for a new distribution.
 
 ## cpanfile
 

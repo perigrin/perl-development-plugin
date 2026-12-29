@@ -38,7 +38,7 @@ on develop => sub {
 
 ## Feature::Compat::Class Versions
 
-Use these only for projects that target < 5.38:
+Use these only for projects that target < 5.40:
 
 - `requires 'Feature::Compat::Class', '0.07'` gives `:reader` support
 - `requires 'Feature::Compat::Class', '0.08'` gives `:writer` support

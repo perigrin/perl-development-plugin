@@ -87,6 +87,7 @@ Before writing Perl code, detect the active version:
 3. Check for `use VERSION` in existing source files
 
 Select the appropriate writing skill:
+- Perl 5.44.x -> `perl-development:writing-perl-5-44`
 - Perl 5.42.x -> `perl-development:writing-perl-5-42`
 - Perl 5.40.x -> `perl-development:writing-perl-5-40`
 - Perl 5.38.x -> `perl-development:writing-perl-5-38`
