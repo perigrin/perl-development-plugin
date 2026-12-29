@@ -102,7 +102,7 @@ my %lookup = $hashref->%*;
 my @slice = $hashref->@{qw(foo bar)};
 ```
 
-Use postfix dereference everywhere. Do not mix `@$ref` and `$ref->@*`
+Use postfix dereference consistently. Do not mix `@$ref` and `$ref->@*`
 in the same codebase.
 
 ## What NOT to Do

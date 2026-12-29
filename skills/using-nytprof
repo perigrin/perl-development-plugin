@@ -1,8 +1,8 @@
 ---
 name: using-nytprof
 description: |
-  Profile slow code with Devel::NYTProf, then analyze the report to
-  find the hotspot and propose a fix. Run the Perl entry point of the
+  Profile and diagnose slow code with Devel::NYTProf, then analyze the
+  report to find the hotspot and propose a fix. Run the Perl entry point of the
   page (usually a .pl script) under -d:NYTProf to generate a profile.
   Render it with nytprofhtml, read the flame graph and per-line costs,
   and measure the real-world saving. Use when a user reports that a
@@ -151,8 +151,9 @@ lazily, measure the load cost directly, without the profiler:
 If the cause is a module load, compare it with a lightweight replacement.
 Sometimes you need only one or two subroutines from a heavyweight module. Often
 there are alternatives on the CPAN that do what you need. In the example above,
-strftime from POSIX can possibly do all that you need. You then probably do not
-need to load all of DateTime, although you possibly write a little more code.
+find out what the code uses from DateTime. If strftime from POSIX does all of it,
+you probably do not need to load DateTime. This is true even if you must write a
+little more code.
 
 ## 5. Common culprits → fixes
 

@@ -32,7 +32,7 @@ Use the tools in this sequence. Start with the least invasive tool:
    psc parse lib/Affected.pm
    ```
 
-3. **Inspect:** Print the applicable data at the point that you suspect:
+3. **Inspect:** Print only the data that you suspect, at the point where you suspect the fault:
    ```perl
    use Data::Dumper;
    say STDERR Dumper($suspect);

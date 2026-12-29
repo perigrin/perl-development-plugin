@@ -24,8 +24,8 @@ use 5.040;
 use experimental qw(class);
 ```
 
-The two forms suppress the experimental warning, and the two are acceptable. Use
-the same form in all of a project.
+Each form suppresses the experimental warning, and you can use either one. Use the
+same form throughout a project.
 
 ## Key Differences from 5.42
 
@@ -76,7 +76,7 @@ methods.
 
 ## Postfix Dereferencing
 
-Postfix dereference is stable. Use `$ref->@*` everywhere.
+Postfix dereference is stable. Use `$ref->@*` consistently.
 
 ## What NOT to Do
 

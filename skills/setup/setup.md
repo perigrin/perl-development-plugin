@@ -18,7 +18,7 @@ Look for signs of an existing toolchain:
 - Is `perlbrew` on `$PATH`?
 - Is there a `.perl-version` file?
 
-If it is clear that the project uses a backend, ask the user to confirm:
+If it is clear that a backend is in use, ask the user to confirm:
 
 > "I can see PVM is installed. Should I configure this project to use PVM?
 > (Other options: plenv, perlbrew, custom)"
@@ -38,10 +38,10 @@ Give all of this phase to the skill for the selected backend:
 
 - **PVM selected:** Invoke `perl:using-pvm`. It installs PVM if necessary,
   checks the PATH, creates the symlinks, and verifies the result.
-- **plenv selected:** Invoke `perl:using-plenv`. This skill is not in v0.1.
-  Explain this to the user, and offer PVM or custom as an alternative.
-- **perlbrew selected:** Invoke `perl:using-perlbrew`. This skill is not in
-  v0.1. Explain this to the user, and offer PVM or custom as an alternative.
+- **plenv selected:** The skill `perl:using-plenv` is not in v0.1, so do not
+  invoke it. Explain this to the user, and offer PVM or custom instead.
+- **perlbrew selected:** The skill `perl:using-perlbrew` is not in v0.1, so do
+  not invoke it. Explain this to the user, and offer PVM or custom instead.
 - **Other:** Invoke `perl:using-custom`. Ask the user to fill in the capability
   table.
 
