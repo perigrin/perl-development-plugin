@@ -24,8 +24,8 @@ a specific Perl development task correctly.
 ## Conventions
 
 - Every skill file starts with YAML frontmatter (`name`, `description`)
-- Skills announce themselves: "I'm using the perl:<name> skill..."
-- Runtime skills include `perl:require-toolchain` as a prerequisite
+- Skills announce themselves: "I'm using the perl-development:<name> skill..."
+- Runtime skills include `perl-development:require-toolchain` as a prerequisite
 - Writing skills are version-specific — the `write-perl.md` command dispatches
 - Test2::V0 everywhere — never Test::More in new code
 - Real-data tests, not toy examples
