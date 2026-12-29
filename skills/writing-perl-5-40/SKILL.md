@@ -13,18 +13,12 @@ Include `perl-development:require-toolchain` to make sure that a backend is conf
 
 ```perl
 use 5.040;
-no warnings 'experimental::class';
+use experimental 'class';
 ```
 
-You can also write this, which has the same effect:
-
-```perl
-use 5.040;
-use experimental qw(class);
-```
-
-Each form suppresses the experimental warning, and you can use either one. Use the
-same form throughout a project.
+`use experimental 'class'` enables the feature and suppresses the warning.
+`no warnings 'experimental::class'` only suppresses the warning. If you use it, also
+add `use feature 'class'`. Use the same form throughout a project.
 
 ## Key Differences from 5.42
 
@@ -43,7 +37,7 @@ was with refaliasing of field variables. 5.40 corrected the two bugs.
 
 ```perl
 use 5.040;
-no warnings 'experimental::class';
+use experimental 'class';
 
 class Point {
     field $x :param :reader;

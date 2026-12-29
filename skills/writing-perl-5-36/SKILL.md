@@ -22,7 +22,9 @@ use 5.036;
 ## Key Differences from 5.38
 
 - **No `feature 'class'`.** It is not available in 5.36.
-- **No builtins.** `use builtin` is not available.
+- **No auto-exported builtins.** `builtin` is available, but it is experimental.
+  Import each function with `use builtin qw(...)`, and add
+  `no warnings 'experimental::builtin'`.
 - `use 5.036` enables `use warnings` automatically.
 - Signatures are stable. Use them.
 
@@ -107,6 +109,6 @@ sub process ($input, $options = {}) { ... }
 ## What NOT to Do
 
 - Do not use `feature 'class'`. It is not available on 5.36.
-- Do not use `use builtin`. It is not available on 5.36.
-- Do not use `true`/`false`. Use `1`/`0`, or import them from a module.
+- Do not use `true`/`false` before you import them:
+  `use builtin qw(true false)`. You can also use `1`/`0`.
 - Do not use `@_` extraction. Use signatures.

@@ -26,9 +26,10 @@ done_testing;
 | `is($got, $expected)` | Deep comparison. Replaces `is` and `is_deeply` |
 | `like($got, qr/pattern/)` | Regex or structural matching |
 | `ok($condition)` | Boolean assertion |
-| `dies_ok { ... }` | Expect code to die (replaces Test::Exception) |
-| `lives_ok { ... }` | Expect code to survive |
-| `warnings_like { ... }` | Check warning output (replaces Test::Warn) |
+| `like(dies { ... }, qr/pattern/)` | Expect code to die. `dies` returns the exception (replaces Test::Exception) |
+| `ok(lives { ... })` | Expect code to survive |
+| `like(warning { ... }, qr/pattern/)` | Check one warning (replaces Test::Warn) |
+| `like(warnings { ... }, [qr/a/, qr/b/])` | Check more than one warning. `warnings` returns an array reference |
 | `mock()` | Scoped auto-cleaning mocking |
 | `subtest 'name' => sub { ... }` | Grouped tests |
 | `done_testing` | No plan required |
@@ -98,5 +99,5 @@ After each significant implementation phase, run three review agents in parallel
 | `is_deeply($a, $b)` | `is($a, $b)` |
 | `isa_ok($obj, 'Class')` | `isa_ok($obj, ['Class'], 'message')` |
 | `plan tests => N` | Remove; keep `done_testing` |
-| `use Test::Exception` | Built-in: `dies_ok`, `lives_ok` |
-| `use Test::Warn` | Built-in: `warnings_like` |
+| `use Test::Exception` | Built-in: `dies`, `lives` |
+| `use Test::Warn` | Built-in: `warning`, `warnings` |
