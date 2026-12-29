@@ -1,31 +1,31 @@
 ---
 name: require-toolchain
-description: Shared dependency gate — verifies a Perl toolchain is configured before other skills proceed. Not invoked directly by users.
+description: Shared dependency gate. Makes sure that a Perl toolchain is configured before other skills continue. Users do not invoke it directly.
 ---
 
 # perl:require-toolchain
 
-Verify that a Perl toolchain is configured for the current project. This
-skill is included by all skills that need to run Perl. It is not invoked
-directly by users.
+Make sure that a Perl toolchain is configured for the current project. All
+skills that must run Perl include this skill. Users do not invoke it directly.
 
 ## Process
 
-1. Read the project's CLAUDE.md (current directory or ancestor directories).
+1. Read the project's CLAUDE.md. Look in the current directory and in its
+   ancestor directories.
 
-2. Search for a `<!-- Backend: ... -->` HTML comment. This comment is
-   machine-readable and written by `perl:setup`.
+2. Search for a `<!-- Backend: ... -->` HTML comment. `perl:setup` writes this
+   comment, and a machine can read it.
 
-3. **If found**, include the corresponding backend skill:
+3. **If you find it**, include the related backend skill:
 
    | Backend value | Skill to include |
    |---|---|
    | `pvm` | `perl:using-pvm` |
    | `custom` | `perl:using-custom` |
-   | `plenv` | `perl:using-plenv` (not in v0.1 — suggest PVM or custom) |
-   | `perlbrew` | `perl:using-perlbrew` (not in v0.1 — suggest PVM or custom) |
+   | `plenv` | `perl:using-plenv` (not in v0.1: suggest PVM or custom) |
+   | `perlbrew` | `perl:using-perlbrew` (not in v0.1: suggest PVM or custom) |
 
-4. **If not found**, stop and report:
+4. **If you do not find it**, stop and report:
 
    > "No Perl toolchain is configured for this project.
    > Run `perl:setup` to configure one."
@@ -34,9 +34,9 @@ directly by users.
 
 ## Notes
 
-- The `<!-- Backend: ... -->` comment is the sole detection mechanism. Do
-  not attempt to auto-detect toolchains — that is `perl:setup`'s job.
-- If the backend value is unrecognized, report the specific value and
-  suggest running `perl:setup` to reconfigure.
-- This skill never installs anything. It only reads configuration and
-  includes the appropriate backend skill.
+- The `<!-- Backend: ... -->` comment is the only detection mechanism. Do not
+  try to detect a toolchain automatically. That is the task of `perl:setup`.
+- If you do not recognize the backend value, report that value. Suggest that
+  the user run `perl:setup` to configure the project again.
+- This skill never installs anything. It only reads the configuration and
+  includes the correct backend skill.

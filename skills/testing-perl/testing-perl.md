@@ -8,7 +8,7 @@ I'm using the perl:test skill to write Perl tests.
 
 ## Prerequisites
 
-Include `perl:require-toolchain` to verify a backend is configured.
+Include `perl:require-toolchain` to make sure that a backend is configured.
 
 ## Standard Boilerplate
 
@@ -24,7 +24,7 @@ done_testing;
 
 | Pattern | Purpose |
 |---|---|
-| `is($got, $expected)` | Deep comparison — replaces `is` and `is_deeply` |
+| `is($got, $expected)` | Deep comparison. Replaces `is` and `is_deeply` |
 | `like($got, qr/pattern/)` | Regex or structural matching |
 | `ok($condition)` | Boolean assertion |
 | `dies_ok { ... }` | Expect code to die (replaces Test::Exception) |
@@ -44,53 +44,53 @@ pvx yath t/                         # Alternative runner
 
 ## TDD Workflow
 
-1. Write failing test first
-2. Write minimal implementation to pass
-3. Run — expect pass
-4. Refactor
-5. Run full suite
+1. Write a test that fails.
+2. Write the minimum implementation that makes the test pass.
+3. Run the test. It must pass.
+4. Refactor.
+5. Run the full suite.
 
 ## Test Theater Warning
 
-Tests must use **real inputs**, not toy examples. A parser should parse
-actual files. A serializer should round-trip real data. 100% coverage
-with synthetic inputs is false confidence — real inputs expose bugs that
-synthetic ones miss. Always validate against production-representative
-data before considering a test suite complete.
+Tests must use **real inputs**, not toy examples. A parser should parse actual
+files. A serializer should round-trip real data. 100% coverage with synthetic
+inputs gives false confidence, because real inputs find bugs that synthetic
+inputs do not. A test suite is not complete until you validate it against data
+that represents production.
 
 ## Types of testing, and when it is acceptable to run what
 
-Unit/Structural tests exercise the functionality of particular subs in particular perl modules.
-Integration/Acceptance tests do the same, but without mocking anything external to the sub tested.
+Unit/structural tests exercise the function of specified subs in specified Perl modules.
+Integration/acceptance tests do the same, but they do not mock anything external to the sub that they test.
 
-Anything that is not a unit/structural test must be gated behind either the AUTHOR\_TESTING or RELEASE\_TESTING env var check.
+If a test is not a unit/structural test, put it behind a check of the AUTHOR\_TESTING or RELEASE\_TESTING environment variable.
 
 ## Mocking, Faking and Scoping
 
-It is acceptable to mock out subs called by the subroutine being tested in unit/structural tests.
-It is acceptable to fake external programs called by the subroutine being tested in unit/structural tests.
-It is not acceptable to do either in integration/acceptance tests.
+In unit/structural tests, you can mock the subs that the tested sub calls.
+In unit/structural tests, you can also fake the external programs that the tested sub calls.
+Do not do either in integration/acceptance tests.
 
-It is never acceptable to mock out the subroutine you are attempting to test, as this invalidates your test case.
-It is not acceptible to read in the file containing the code you are attmpting to test and asserting that
-the contents of the file contain specific content. You are trying to test behavior, not characterize code.
+Never mock the sub that you test. This makes the test case invalid.
+Do not read the file that contains the tested code to assert that it has specific content.
+The purpose of a test is to test behavior, not to describe code.
 
-Whenever building a mock of a subroutine, or a fake of an external program,
-it is preferrable to keep this scoped within a closure or subtest to prevent pollution of subsequent test results.
+When you make a mock of a sub, or a fake of an external program, prefer to keep it in the scope of a closure or subtest.
+This prevents an effect on the results of subsequent tests.
 
 ### Preferred means of making mocks/fakes
 
-1. Test::MockModule - In 'strict' mode to ensure the subs we mock are in fact defined.
-2. Test::MockFile   - When we interact with non-tempfiles, use Test::Mockfile to prevent destructive edits.
-3. DBIX::QuickDB    - When we need to actually test interaction with a DB, use an ephemeral one.
+1. Test::MockModule: Use it in 'strict' mode, to make sure that the mocked subs are defined.
+2. Test::MockFile: Use it when the code uses files that are not temporary. It prevents destructive edits.
+3. DBIx::QuickDB: Use it when you must test the interaction with a real database. It supplies a temporary one.
 
 ## Parallel Review Pattern
 
-After each significant implementation phase, run three parallel review agents:
+After each significant implementation phase, run three review agents in parallel:
 
-1. **Correctness reviewer** — does it match requirements?
-2. **Test coverage reviewer** — are tests comprehensive and using real data?
-3. **Performance reviewer** — scaling issues, unnecessary allocations?
+1. **Correctness reviewer:** Does the code agree with the requirements?
+2. **Test coverage reviewer:** Are the tests comprehensive, and do they use real data?
+3. **Performance reviewer:** Are there scaling problems or unnecessary allocations?
 
 ## Migration from Test::More
 

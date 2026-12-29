@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Scaffold a Perl project for agentic development — toolchain selection, version setup, dependency file, CLAUDE.md injection, legacy skill migration
+description: Prepare a Perl project for agentic development. Covers toolchain selection, version setup, the dependency file, CLAUDE.md injection, and legacy skill migration
 trigger: User says "set up Perl", "initialize this Perl project", or any skill fails because no toolchain is configured
 ---
 
@@ -11,19 +11,19 @@ plugin.
 
 ## Phase 1: Toolchain Selection
 
-Check for evidence of an existing toolchain:
+Look for signs of an existing toolchain:
 
 - Is `pvm` on `$PATH`?
 - Is `plenv` on `$PATH`?
 - Is `perlbrew` on `$PATH`?
 - Is there a `.perl-version` file?
 
-If a backend is clearly in use, confirm:
+If it is clear that the project uses a backend, ask the user to confirm:
 
 > "I can see PVM is installed. Should I configure this project to use PVM?
 > (Other options: plenv, perlbrew, custom)"
 
-If nothing detected or ambiguous, ask:
+If you find no backend, or the signs are not clear, ask:
 
 > "Which Perl toolchain would you like to use?
 >
@@ -34,28 +34,29 @@ If nothing detected or ambiguous, ask:
 
 ## Phase 2: Backend Setup
 
-Delegate entirely to the selected backend skill:
+Give all of this phase to the skill for the selected backend:
 
-- **PVM selected:** invoke `perl:using-pvm` — handles installation if
-  needed, PATH checking, symlink creation, and verification
-- **plenv selected:** invoke `perl:using-plenv` (not in v0.1 — explain
-  and offer PVM or custom instead)
-- **perlbrew selected:** invoke `perl:using-perlbrew` (not in v0.1 — same)
-- **Other:** invoke `perl:using-custom` — prompt user to fill in capability
-  table
+- **PVM selected:** Invoke `perl:using-pvm`. It installs PVM if necessary,
+  checks the PATH, creates the symlinks, and verifies the result.
+- **plenv selected:** Invoke `perl:using-plenv`. This skill is not in v0.1.
+  Explain this to the user, and offer PVM or custom as an alternative.
+- **perlbrew selected:** Invoke `perl:using-perlbrew`. This skill is not in
+  v0.1. Explain this to the user, and offer PVM or custom as an alternative.
+- **Other:** Invoke `perl:using-custom`. Ask the user to fill in the capability
+  table.
 
 ## Phase 3: Perl Version Setup
 
-Check for `.perl-version`. If absent:
+Look for `.perl-version`. If it is absent:
 
-1. Scan for `use VERSION` in existing `.pm` or `.pl` files
-2. If none found, ask which Perl version to target
-3. Install if needed (`perl:using-pvm` handles this via `pvm install`)
-4. Write `.perl-version`
+1. Search for `use VERSION` in the existing `.pm` or `.pl` files.
+2. If you find none, ask the user which Perl version to target.
+3. Install that version if necessary. `perl:using-pvm` does this with `pvm install`.
+4. Write `.perl-version`.
 
 ## Phase 4: Dependency File Setup
 
-If no `cpanfile` exists, create one:
+If there is no `cpanfile`, create one:
 
 ```perl
 # cpanfile
@@ -66,11 +67,11 @@ on test => sub {
 };
 ```
 
-Adjust `perl` version to match `.perl-version`.
+Change the `perl` version to agree with `.perl-version`.
 
 ## Phase 5: CLAUDE.md Injection
 
-Append the Perl development block if absent:
+If CLAUDE.md does not contain the Perl development block, append it:
 
 ```markdown
 ## Perl Development
@@ -94,19 +95,18 @@ Select the appropriate writing skill:
 - Perl 5.20-5.34 or CPAN dist -> `perl:write-toolchain`
 ```
 
-The `<!-- Backend: pvm -->` comment is machine-readable —
-`perl:require-toolchain` reads it to determine which capability map to
-include.
+A machine can read the `<!-- Backend: pvm -->` comment.
+`perl:require-toolchain` reads it to find which capability map to include.
 
 ## Phase 6: Migrate from Superpowers Writing Skills
 
-Check for legacy `writing-perl-*` skills:
+Look for legacy `writing-perl-*` skills:
 
 ```bash
 ls ~/.claude/skills/writing-perl-* 2>/dev/null
 ```
 
-If found, offer to remove them:
+If you find them, offer to remove them:
 
 > "I found legacy Perl writing skills in ~/.claude/skills/:
 >   writing-perl-5.42.0, writing-perl-5.38.0, writing-perl-toolchain
@@ -114,4 +114,4 @@ If found, offer to remove them:
 > The perl-development plugin supersedes these with corrected versions.
 > Remove the old skills? (They can be reinstalled from superpowers if needed.)"
 
-On confirmation, remove the old skill directories.
+If the user confirms, remove the old skill directories.

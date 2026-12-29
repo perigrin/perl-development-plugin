@@ -8,7 +8,7 @@ I'm using the perl:write-toolchain skill to write broadly compatible Perl code.
 
 ## Prerequisites
 
-Include `perl:require-toolchain` to verify a backend is configured.
+Include `perl:require-toolchain` to make sure that a backend is configured.
 
 ## Standard Boilerplate
 
@@ -17,7 +17,7 @@ use strict;
 use warnings;
 ```
 
-Or with a minimum version:
+You can also give a minimum version:
 
 ```perl
 use 5.020;
@@ -25,15 +25,18 @@ use warnings;
 ```
 
 `use 5.020` enables `strict` and `signatures` (experimental on 5.20-5.34).
-Add `no warnings 'experimental::signatures'` if using signatures on < 5.36.
+If you use signatures on < 5.36, add `no warnings 'experimental::signatures'`.
 
 ## Design Principles
 
-- **Minimize non-core dependencies.** Check before adding: `corelist <Module>`
-- **Test2::V0 is acceptable** — it supports Perl 5.8.1+ despite being non-core
-- **Feature::Compat::Class for class syntax** — works on 5.14+ via Object::Pad
-  polyfill. Only use for < 5.38 targets; 5.40+ should use native class.
-- **Prefer core modules** — `Scalar::Util`, `List::Util`, `File::Spec`,
+- **Use as few non-core dependencies as possible.** Before you add one, run
+  `corelist <Module>`.
+- **Test2::V0 is acceptable.** It is not a core module, but it supports Perl
+  5.8.1+.
+- **Use Feature::Compat::Class for class syntax.** It works on 5.14+ with the
+  Object::Pad polyfill. Use it only for < 5.38 targets. 5.40+ should use native
+  class.
+- **Prefer core modules**, for example `Scalar::Util`, `List::Util`, `File::Spec`,
   `File::Path`, `JSON::PP`, `HTTP::Tiny`, `Getopt::Long`
 
 ## Signatures
@@ -47,9 +50,9 @@ no warnings 'experimental::signatures';
 sub process ($input, $options = {}) { ... }
 ```
 
-On 5.36+, signatures are stable — no experimental warning needed.
+On 5.36+, signatures are stable, and cause no experimental warning.
 
-For maximum compatibility (targeting < 5.20), use `@_`:
+For maximum compatibility (targets < 5.20), use `@_`:
 
 ```perl
 sub process {
@@ -83,7 +86,7 @@ sub new {
 
 ## Testing
 
-Use `Test2::V0` even for toolchain code:
+Use `Test2::V0` for toolchain code also:
 
 ```perl
 use Test2::V0;
@@ -92,21 +95,21 @@ is($result, $expected, 'description');
 done_testing;
 ```
 
-`Test2::V0` supports Perl 5.8.1+ and is the modern testing standard.
-Only fall back to `Test::More` if the project explicitly requires zero
-non-core test dependencies.
+`Test2::V0` supports Perl 5.8.1+ and is the modern standard for tests. Use
+`Test::More` only if the project explicitly requires no non-core test
+dependencies.
 
 ## Distribution Build Systems
 
-- **Dist::Zilla** — full-featured, many plugins. `dist.ini` config.
-- **Minilla** — minimal, convention-over-configuration. `minil.toml`.
-- **ExtUtils::MakeMaker** — core module, maximum compatibility.
-- **Module::Build** — core (deprecated in newer Perls).
+- **Dist::Zilla** has all the features and many plugins. Its configuration is in `dist.ini`.
+- **Minilla** is minimal and prefers convention to configuration. Its configuration is in `minil.toml`.
+- **ExtUtils::MakeMaker** is a core module and has maximum compatibility.
+- **Module::Build** is core (deprecated in newer Perls).
 
 ## cpanfile
 
-Even Dist::Zilla projects benefit from a cpanfile — it can coexist with
-`dist.ini` via `[Prereqs::FromCPANfile]`:
+A cpanfile is also useful in a Dist::Zilla project. It can coexist with
+`dist.ini` if you use `[Prereqs::FromCPANfile]`:
 
 ```
 requires 'perl', '5.020';
@@ -118,8 +121,8 @@ on test => sub {
 
 ## What NOT to Do
 
-- Do not assume signatures are available without checking version
-- Do not use `true`/`false` builtins — not available before 5.36
-- Do not use postfix deref `$ref->@*` on targets < 5.20
-- Do not use `Feature::Compat::Class` on 5.40+ — use native class
-- Do not add non-core deps without checking `corelist` first
+- Do not use signatures before you make sure that the target version has them
+- Do not use the `true`/`false` builtins. They are not available before 5.36.
+- Do not use postfix dereference, `$ref->@*`, on targets < 5.20
+- Do not use `Feature::Compat::Class` on 5.40+. Use native class.
+- Do not add a non-core dependency before you check it with `corelist`

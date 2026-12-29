@@ -8,7 +8,7 @@ I'm using the perl:write-5.36 skill to write Perl 5.36 code.
 
 ## Prerequisites
 
-Include `perl:require-toolchain` to verify a backend is configured.
+Include `perl:require-toolchain` to make sure that a backend is configured.
 
 ## Standard Boilerplate
 
@@ -22,14 +22,14 @@ use 5.036;
 
 ## Key Differences from 5.38
 
-- **No `feature 'class'`** — not available at all in 5.36
-- **No builtins** — `use builtin` not available
-- `use warnings` is auto-enabled by `use 5.036`
-- Signatures are stable — use them
+- **No `feature 'class'`.** It is not available in 5.36.
+- **No builtins.** `use builtin` is not available.
+- `use 5.036` enables `use warnings` automatically.
+- Signatures are stable. Use them.
 
 ## OO Options
 
-5.36 has no native class syntax. Choose based on project context:
+5.36 has no native class syntax. Select the option that is best for the project:
 
 ### Option 1: Feature::Compat::Class (recommended for forward compatibility)
 
@@ -47,8 +47,8 @@ class Point {
 }
 ```
 
-`Feature::Compat::Class` works on 5.14+ via `Object::Pad` polyfill.
-Code written with it migrates to native class on 5.40+ with no changes.
+`Feature::Compat::Class` works on 5.14+ with the `Object::Pad` polyfill. Code that
+uses it can move to native class on 5.40+ without changes.
 
 ### Option 2: Moo (lightweight)
 
@@ -99,7 +99,7 @@ sub magnitude ($self) {
 
 ## Signatures
 
-Stable and non-experimental. Use for all subs.
+Signatures are stable, and are not experimental. Use them for all subs.
 
 ```perl
 sub process ($input, $options = {}) { ... }
@@ -107,7 +107,7 @@ sub process ($input, $options = {}) { ... }
 
 ## What NOT to Do
 
-- Do not use `feature 'class'` — not available on 5.36
-- Do not use `use builtin` — not available on 5.36
-- Do not use `true`/`false` — use `1`/`0` or import from a module
-- Do not use `@_` extraction — use signatures
+- Do not use `feature 'class'`. It is not available on 5.36.
+- Do not use `use builtin`. It is not available on 5.36.
+- Do not use `true`/`false`. Use `1`/`0`, or import them from a module.
+- Do not use `@_` extraction. Use signatures.

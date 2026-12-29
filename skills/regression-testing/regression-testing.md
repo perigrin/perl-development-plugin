@@ -8,11 +8,11 @@ I'm using the perl:regression-test skill to test across Perl versions.
 
 ## Prerequisites
 
-Include `perl:require-toolchain` to verify a backend is configured.
+Include `perl:require-toolchain` to make sure that a backend is configured.
 
-This skill requires PVM. The binary cache — pre-compiled Perl binaries
-downloadable in seconds — is what makes a 7-version matrix practical.
-Perlbrew and plenv require compiling from source (30-60 minutes per version).
+This skill requires PVM. Its binary cache holds compiled Perl binaries that
+download in seconds, and this makes a 7-version matrix practical. Perlbrew and
+plenv must compile each version from source (30-60 minutes per version).
 
 ## Named Matrices
 
@@ -37,10 +37,11 @@ Perlbrew and plenv require compiling from source (30-60 minutes per version).
 | 5.40 | RHEL 10, Debian 13, Docker maintained | ~2035 |
 | 5.42 | Docker latest, Alpine 3.23, Lambda layers | Upstream current |
 
-5.28 and 5.30 excluded — no major distribution ships them in active support.
+The matrices do not include 5.28 and 5.30. No major distribution supplies them in
+active support.
 
-Watch for **Perl 5.44** (~July 2026): update `pvm-current` to `[5.42, 5.44]`
-and move 5.40 to `pvm-stable`.
+When **Perl 5.44** is available (~July 2026), change `pvm-current` to
+`[5.42, 5.44]` and move 5.40 to `pvm-stable`.
 
 ## Workflow
 
@@ -60,9 +61,9 @@ done
 1. **Isolate:** `PVM_PERL_VERSION=5.32.1 pvx prove -lv t/failing.t`
 2. **Parse:** `psc parse lib/Affected.pm`
 3. **Classify:**
-   - **Syntax incompatibility** — feature unavailable in that version
-   - **Missing module** — not in core (`corelist <Module>`)
-   - **Logic failure** — actual bug, version-independent
+   - **Syntax incompatibility:** The feature is not available in that version.
+   - **Missing module:** The module is not in core (`corelist <Module>`).
+   - **Logic failure:** This is an actual bug, and does not depend on the version.
 
 ## Matrix Config (.pvm/pvm.toml)
 

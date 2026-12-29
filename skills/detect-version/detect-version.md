@@ -1,31 +1,32 @@
 ---
 name: detect-version
-description: Detect the active Perl version from multiple sources and return the recommended writing skill. Not invoked directly by users.
+description: Detect the active Perl version from more than one source and return the recommended writing skill. Users do not invoke it directly.
 ---
 
 # perl:detect-version
 
-Detect the active Perl version for the current project. This skill is not
-invoked directly — it is called by `write-perl.md` and other skills that
-need version-aware behavior.
+Detect the active Perl version for the current project. Users do not invoke
+this skill directly. `write-perl.md` and other skills that need version-aware
+behavior call it.
 
 ## Detection Cascade
 
-Try each source in order. Stop at the first match.
+Try each source in sequence. Stop at the first match.
 
 ### 1. Read `.perl-version`
 
-Check the current directory and ancestor directories for a `.perl-version`
-file. This is the primary signal — it is explicit and intentional.
+Look for a `.perl-version` file in the current directory and in its ancestor
+directories. This file is the primary signal, because it is explicit and
+intentional.
 
 ### 2. Run the backend's "current version" command
 
-If `perl:require-toolchain` has identified a backend:
+If `perl:require-toolchain` identified a backend, use its command:
 
 | Backend | Command |
 |---|---|
 | PVM | `pvm current` |
-| custom | Use the "Current version" entry from the CLAUDE.md capability table |
+| custom | Use the "Current version" entry from the capability table in CLAUDE.md |
 
 ### 3. Scan `use VERSION` in source files
 
@@ -37,8 +38,8 @@ use 5.040;
 use v5.38.0;
 ```
 
-Take the highest version found. If versions disagree across files, report
-the range and ask the user.
+Use the highest version that you find. If the files have different versions,
+report the range and ask the user.
 
 ### 4. Unknown — ask the user
 
@@ -47,9 +48,9 @@ the range and ask the user.
 
 ## Version Conflict Resolution
 
-When `.perl-version` and cpanfile `perl` requirement disagree (e.g.,
-`.perl-version` is 5.42.0 but cpanfile says `requires 'perl', 'v5.40.2'`),
-warn the user:
+`.perl-version` and the `perl` requirement in cpanfile can disagree. For
+example, `.perl-version` is 5.42.0, but cpanfile says
+`requires 'perl', 'v5.40.2'`. If they disagree, warn the user:
 
 > "Version conflict detected:
 >   .perl-version:  5.42.0 (your development runtime)
@@ -59,9 +60,9 @@ warn the user:
 > 1. 5.40.2 (compatibility target — recommended)
 > 2. 5.42.0 (development runtime)"
 
-Default to the cpanfile requirement (compatibility target) if the user
-doesn't respond. Writing 5.42-specific code (`:writer`, lexical methods)
-when the project targets 5.40 would break compatibility.
+If the user does not reply, use the cpanfile requirement, which is the
+compatibility target. Code that is specific to 5.42 (`:writer`, lexical
+methods) breaks compatibility when the project targets 5.40.
 
 ## Version to Skill Mapping
 
@@ -73,12 +74,12 @@ when the project targets 5.40 would break compatibility.
 | 5.38.x | `perl:write-5.38` | `Feature::Compat::Class`, explicit builtins |
 | 5.36.x | `perl:write-5.36` | Signatures stable, no native class |
 | < 5.36 or CPAN dist | `perl:write-toolchain` | Broad compatibility 5.20+ |
-| Unknown | Ask; default to `perl:write-5.44` if confirmed | |
+| Unknown | Ask. Use `perl:write-5.44` as the default if the user confirms | |
 
 ## Return Value
 
-This skill returns three pieces of information to the calling skill:
+This skill returns three pieces of information to the skill that called it:
 
-1. **Version string** — e.g., `5.42.0`
-2. **Detection source** — e.g., `.perl-version`, `pvm current`, `use VERSION scan`
-3. **Recommended skill name** — e.g., `perl:write-5.42`
+1. **Version string**, for example `5.42.0`
+2. **Detection source**, for example `.perl-version`, `pvm current`, or `use VERSION scan`
+3. **Recommended skill name**, for example `perl:write-5.42`
