@@ -8,45 +8,45 @@ I'm using the perl:debug skill for systematic Perl debugging.
 
 ## Prerequisites
 
-Include `perl:require-toolchain` to verify a backend is configured.
+Include `perl:require-toolchain` to make sure that a backend is configured.
 
 ## Tool Hierarchy (PVM backend)
 
-Use in this order — start with the least invasive tool:
+Use the tools in this sequence. Start with the least invasive tool:
 
-1. `psc parse <file>` — AST inspection. Reveals syntax structure without running code.
-2. `psc analyze lib/` — Dependency analysis. Shows module relationships.
-3. `pvx -w <script>` — Run with warnings enabled.
-4. `pvx perl -d:Trace <script>` — Execution tracing. Shows every line executed.
-5. `pvx perl -MDevel::Cover <script>` — Coverage analysis.
+1. `psc parse <file>`: AST inspection. It shows the syntax structure and does not run the code.
+2. `psc analyze lib/`: Dependency analysis. It shows the relationships between modules.
+3. `pvx -w <script>`: Runs the script with warnings enabled.
+4. `pvx perl -d:Trace <script>`: Execution tracing. It shows each line that perl executes.
+5. `pvx perl -MDevel::Cover <script>`: Coverage analysis.
 
 ## Process
 
-1. **Reproduce:** Run the failing test in isolation with verbose output:
+1. **Reproduce:** Run the failing test alone, with verbose output:
    ```bash
    pvx prove -lv t/failing.t
    ```
 
-2. **Parse:** Inspect the affected file's structure:
+2. **Parse:** Examine the structure of the affected file:
    ```bash
    psc parse lib/Affected.pm
    ```
 
-3. **Inspect:** Add targeted inspection at the suspicious point:
+3. **Inspect:** Print the applicable data at the point that you suspect:
    ```perl
    use Data::Dumper;
    say STDERR Dumper($suspect);
    ```
 
-4. **Warnings:** Run with full warnings:
+4. **Warnings:** Run the file with full warnings:
    ```bash
    pvx perl -w lib/Affected.pm
    ```
 
-5. **Lint:** Run perlcritic at maximum sensitivity:
+5. **Lint:** Run perlcritic at its maximum sensitivity:
    ```bash
    perlcritic --severity 1 lib/Affected.pm
    ```
 
 6. **Clean up:** Remove all debug output (`Data::Dumper`, `say STDERR`)
-   before committing. Debug output must never be committed.
+   before you commit. Never commit debug output.

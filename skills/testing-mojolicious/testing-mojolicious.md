@@ -8,7 +8,7 @@ I'm using the perl:test-mojolicious skill for Mojolicious testing.
 
 ## Prerequisites
 
-Include `perl:require-toolchain` to verify a backend is configured.
+Include `perl:require-toolchain` to make sure that a backend is configured.
 
 ## Testing Strategy
 
@@ -19,9 +19,10 @@ Include `perl:require-toolchain` to verify a backend is configured.
 | JavaScript execution | `agent-browser` or Playwright CLI |
 | Visual / layout | Playwright CLI screenshot |
 
-`Test::Mojo` is the Mojolicious-maintained testing tool that ships with the
-framework. Prefer it over third-party alternatives like `Test2::MojoX`
-(last updated 2021) unless the project already uses it.
+`Test::Mojo` is the test tool that the Mojolicious project maintains, and it comes
+with the framework. Prefer it to third-party alternatives such as
+`Test2::MojoX` (last updated 2021). If the project already uses `Test2::MojoX`,
+you can continue to use that.
 
 ## Standard Patterns
 
@@ -63,9 +64,9 @@ done_testing;
 ## Test::More Exception
 
 `Test::Mojo` uses `Test::More` internally. This is the one exception to the
-"Test2 everywhere" principle — Mojolicious's test infrastructure is tightly
-coupled to `Test::More` and works correctly as-is. Do not attempt to replace
-it with Test2 equivalents.
+"Test2 everywhere" principle. The Mojolicious test infrastructure depends closely
+on `Test::More` and works correctly without changes. Do not try to replace it with
+Test2 equivalents.
 
 ## WebSocket Testing
 

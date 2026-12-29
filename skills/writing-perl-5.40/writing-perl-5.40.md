@@ -8,7 +8,7 @@ I'm using the perl:write-5.40 skill to write Perl 5.40 code.
 
 ## Prerequisites
 
-Include `perl:require-toolchain` to verify a backend is configured.
+Include `perl:require-toolchain` to make sure that a backend is configured.
 
 ## Standard Boilerplate
 
@@ -17,30 +17,30 @@ use 5.040;
 no warnings 'experimental::class';
 ```
 
-Or equivalently:
+You can also write this, which has the same effect:
 
 ```perl
 use 5.040;
 use experimental qw(class);
 ```
 
-Both forms suppress the experimental warning. Either is acceptable — be
-consistent within a project.
+The two forms suppress the experimental warning, and the two are acceptable. Use
+the same form in all of a project.
 
 ## Key Differences from 5.42
 
-- No `:writer` field attribute (added in 5.42) — write manual setters
-- No lexical methods `my method` (added in 5.42) — use naming conventions
-  for private methods (e.g., `_internal_method`)
-- No `source::encoding 'ascii'` default — `use utf8` not required unless
-  source contains non-ASCII
-- `:5.40` builtin bundle auto-exports builtins (same as 5.42)
+- There is no `:writer` field attribute (added in 5.42). Write setters manually.
+- There are no lexical methods, `my method` (added in 5.42). Use a naming
+  convention for private methods, for example `_internal_method`.
+- `source::encoding 'ascii'` is not a default. `use utf8` is required only if
+  the source contains non-ASCII characters.
+- The `:5.40` builtin bundle exports builtins automatically, as in 5.42.
 
 ## Native `feature 'class'`
 
-5.40 is the minimum reliable version for native class syntax. 5.38 had
-segfault bugs with same-file parent/subclass and refaliasing with field
-variables, both fixed in 5.40.
+5.40 is the minimum reliable version for native class syntax. 5.38 had two
+segfault bugs. One was with a parent and subclass in the same file. The other
+was with refaliasing of field variables. 5.40 corrected the two bugs.
 
 ```perl
 use 5.040;
@@ -61,26 +61,27 @@ class Point {
 
 - `:reader` works (generates accessor)
 - `:param` works (constructor parameter)
-- No `:writer` — write explicit setter methods
-- Do NOT use `Feature::Compat::Class` on 5.40 — native class is reliable
+- There is no `:writer`. Write explicit setter methods.
+- Do NOT use `Feature::Compat::Class` on 5.40. Native class is reliable.
 
 ## Auto-exported Builtins
 
-Same as 5.42 — `true`, `false`, `blessed`, `refaddr`, `trim`, etc.
-are auto-exported by the `:5.40` bundle. No explicit import needed.
+This is the same as 5.42. The `:5.40` bundle exports `true`, `false`, `blessed`,
+`refaddr`, `trim`, and others automatically. An explicit import is not necessary.
 
 ## Signatures
 
-Stable and non-experimental. Use for all subs and methods.
+Signatures are stable, and are not experimental. Use them for all subs and
+methods.
 
 ## Postfix Dereferencing
 
-Stable. Use `$ref->@*` consistently.
+Postfix dereference is stable. Use `$ref->@*` everywhere.
 
 ## What NOT to Do
 
-- Do not use `:writer` field attribute — not available until 5.42
-- Do not use `my method` — not available until 5.42
-- Do not use `Feature::Compat::Class` — native class is reliable on 5.40
-- Do not use `@_` extraction — use signatures
-- Do not use `1`/`0` for booleans — use `true`/`false`
+- Do not use the `:writer` field attribute. It is not available before 5.42.
+- Do not use `my method`. It is not available before 5.42.
+- Do not use `Feature::Compat::Class`. Native class is reliable on 5.40.
+- Do not use `@_` extraction. Use signatures.
+- Do not use `1`/`0` for booleans. Use `true`/`false`.

@@ -8,9 +8,11 @@ I'm using the perl:write-5.44 skill to write modern Perl code.
 
 ## Prerequisites
 
-Include `perl:require-toolchain` to verify a backend is configured. If
-5.44 is not installed, the backend's "Install latest stable" capability
-installs it (ask the user first; it can fall back to a source build).
+Include `perl:require-toolchain` to make sure that a backend is configured.
+
+If 5.44 is not installed, ask the user before you install it. Use the "Install
+latest stable" capability of the backend. That capability can build Perl from
+source when there is no binary.
 
 ## Standard Boilerplate
 
@@ -20,12 +22,14 @@ use utf8;
 ```
 
 `use v5.44` enables strict, warnings, the feature bundle,
-`source::encoding 'ascii'`, and the `:5.40` builtin bundle. Always add
-`use utf8`: without it, non-ASCII characters in a source file are a
-compile error. (`perl -e` one-liners are not checked, so test in a file.)
+`source::encoding 'ascii'`, and the `:5.40` builtin bundle.
 
-The `:5.44` feature bundle is identical to `:5.42`. Everything below
-works on 5.42 except sections marked **(5.44)**.
+Always add `use utf8`. Without it, a non-ASCII character in a source file causes
+a compile error. Perl does not check `perl -e` one-liners for this, so do the
+test in a file.
+
+The `:5.44` feature bundle is identical to `:5.42`. All that follows works on
+5.42, but not the sections with the mark **(5.44)**.
 
 ## Key Features
 
@@ -56,12 +60,12 @@ class Point3D :isa(Point) {
 }
 ```
 
-- `:param` takes the field from the constructor; it is required unless the field has a default
-- `:param(name)`, `:reader(name)`, `:writer(name)` rename the parameter or accessor
-- `:writer` generates `set_<field>`, which returns the object
-- `ADJUST` runs during construction, after fields are initialized; multiple blocks run in order
-- Not available: roles (`:does`), `:common`, multiple inheritance, method modifiers, `BUILD`
-- Do NOT use `Feature::Compat::Class` — native class is correct on 5.44
+- `:param` gets the value of the field from the constructor. The parameter is required if the field has no default.
+- `:param(name)`, `:reader(name)`, `:writer(name)` change the name of the parameter or accessor.
+- `:writer` generates `set_<field>`, which returns the object.
+- `ADJUST` runs during construction, after perl initializes the fields. If there is more than one block, they run in sequence.
+- These are not available: roles (`:does`), `:common`, multiple inheritance, method modifiers, `BUILD`.
+- Do NOT use `Feature::Compat::Class`. Native class is correct on 5.44.
 
 ### Lexical Methods
 
@@ -76,12 +80,12 @@ class Parser {
 }
 ```
 
-`my method` is private to the class. Call it with `->&`; `$self->_tokenize`
-does a normal method lookup and won't find it.
+`my method` is private to the class. Call it with `->&`. `$self->_tokenize` does
+a usual method lookup and does not find it.
 
 ### Class-Level Data
 
-There is no `:common`. Use a lexical at class scope and a `sub`:
+There is no `:common`. Use a lexical variable at class scope and a `sub`:
 
 ```perl
 class Counter {
@@ -101,8 +105,8 @@ sub open_db ($host, :$port = 5432, :$timeout = 30) { ... }
 open_db('db.local', timeout => 5);
 ```
 
-A named parameter without a default is required; an unknown name is an
-error. Prefer this to `sub f ($x, %opts)` when the option names are fixed.
+A named parameter that has no default is required. An unknown name is an error.
+When the option names are fixed, prefer this to `sub f ($x, %opts)`.
 
 ### Multi-variable `foreach` with Ref Aliases (5.44)
 
@@ -119,11 +123,11 @@ for my ($name, \@items) (%groups) {
 `true`, `false`, `blessed`, `refaddr`, `reftype`, `ceil`, `floor`, `trim`,
 `indexed`, `is_tainted`, `is_weak`, `weaken`, `unweaken`.
 
-Still experimental, needing `use builtin qw(...)`: `is_bool`, `inf`, `nan`,
+These are still experimental, and need `use builtin qw(...)`: `is_bool`, `inf`, `nan`,
 `load_module`, `export_lexically`, `created_as_string`, `created_as_number`,
 `stringify`.
 
-`any` and `all` are keywords: `use experimental qw(keyword_any keyword_all);`
+`any` and `all` are keywords. Enable them with `use experimental qw(keyword_any keyword_all);`
 
 ### Signatures, try/catch, Postfix Dereferencing
 
@@ -137,32 +141,32 @@ my @items = $arrayref->@*;
 my @slice = $hashref->@{qw(foo bar)};
 ```
 
-Signatures are stable. `try`/`catch` is stable; `finally` is still
-experimental. Use postfix dereference consistently.
+Signatures are stable. `try`/`catch` is stable, but `finally` is still
+experimental. Use postfix dereference everywhere.
 
 ## Disabled by the Bundle
 
-These features still exist but `use v5.44` turns them off. Don't
-re-enable them: `smartmatch` (`~~` is a syntax error),
+These features still exist, but `use v5.44` turns them off. Do not enable them
+again: `smartmatch` (`~~` is a syntax error),
 `apostrophe_as_package_separator`, `indirect`, `multidimensional`,
 `bareword_filehandles`, `switch` (`given`/`when`).
 
 ## Changes in 5.44 That Can Break Code
 
-These apply whatever `use VERSION` the code declares:
+These changes apply for each `use VERSION` that the code can declare:
 
-- `goto` into a loop or block from outside is fatal
-- Under `/xx`, an unescaped `#` or literal vertical space inside `[...]` is deprecated; write `\#` and `\n`
-- With `use utf8`, about 160 `\w` characters Unicode excludes from identifiers (circled letters, some Arabic ligatures) are rejected after the first character of an identifier or regex group name
+- A `goto` from outside into a loop or block is fatal.
+- Under `/xx`, an unescaped `#` or a literal vertical space inside `[...]` is deprecated. Write `\#` and `\n`.
+- Unicode excludes about 160 `\w` characters from identifiers, such as circled letters and some Arabic ligatures. With `use utf8`, perl rejects them after the first character of an identifier or regex group name.
 
 ## What NOT to Do
 
 - Do not write `class` without `use experimental 'class'`
 - Do not use `Feature::Compat::Class`
-- Do not use `@_` extraction — use signatures
-- Do not use `1`/`0` for booleans — use `true`/`false`
-- Do not use `print` — use `say`
-- Do not use `@$ref` — use `$ref->@*`
+- Do not use `@_` extraction. Use signatures.
+- Do not use `1`/`0` for booleans. Use `true`/`false`.
+- Do not use `print`. Use `say`.
+- Do not use `@$ref`. Use `$ref->@*`.
 - Do not use named parameters or ref-alias `foreach` if the project targets 5.42
-- Avoid operator overloading in performance-sensitive code — it carries
+- Avoid operator overloading in performance-sensitive code, because it has a
   real runtime cost. Prefer explicit methods.

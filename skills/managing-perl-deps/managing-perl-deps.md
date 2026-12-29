@@ -8,7 +8,7 @@ I'm using the perl:manage-deps skill to manage Perl dependencies.
 
 ## Prerequisites
 
-Include `perl:require-toolchain` to verify a backend is configured.
+Include `perl:require-toolchain` to make sure that a backend is configured.
 
 ## PVM Module Commands
 
@@ -39,35 +39,34 @@ on develop => sub {
 
 ## Feature::Compat::Class Versions
 
-Only for projects targeting < 5.38:
+Use these only for projects that target < 5.38:
 
-- `requires 'Feature::Compat::Class', '0.07'` — for `:reader` support
-- `requires 'Feature::Compat::Class', '0.08'` — for `:writer` support
+- `requires 'Feature::Compat::Class', '0.07'` gives `:reader` support
+- `requires 'Feature::Compat::Class', '0.08'` gives `:writer` support
 
-Do not add `Feature::Compat::Class` to projects targeting 5.40+ — native
-`feature 'class'` is reliable there.
+Do not add `Feature::Compat::Class` to projects that target 5.40+. Native
+`feature 'class'` is reliable on those versions.
 
 ## Dist::Zilla Coexistence
 
-When a project uses `dist.ini` (Dist::Zilla) instead of cpanfile, the two
-can coexist. Dist::Zilla reads cpanfile via the `[Prereqs::FromCPANfile]`
-plugin.
+A project that uses `dist.ini` (Dist::Zilla) can also have a cpanfile.
+Dist::Zilla reads cpanfile with the `[Prereqs::FromCPANfile]` plugin.
 
-If the project has `dist.ini` but no cpanfile:
+If the project has `dist.ini` and no cpanfile:
 
-1. Offer to create a cpanfile alongside dist.ini
+1. Offer to create a cpanfile in addition to dist.ini.
 2. Explain: "cpanfile and dist.ini coexist — add `[Prereqs::FromCPANfile]`
    to dist.ini and Dist::Zilla will read dependencies from cpanfile."
-3. If the user declines, note that dependency management will be limited
-   to what `[AutoPrereqs]` detects from source.
+3. If the user refuses, tell the user about the limit. Dependency management
+   will include only what `[AutoPrereqs]` detects in the source.
 
 ## Checking Core Modules
 
-Before adding a dependency, check if it's in core:
+Before you add a dependency, find out if it is in core:
 
 ```bash
 corelist Module::Name
 ```
 
-Core modules don't need to be in cpanfile `requires` (though listing them
-with a minimum version is acceptable for clarity).
+It is not necessary to put core modules in cpanfile `requires`. For clarity,
+you can list them with a minimum version.

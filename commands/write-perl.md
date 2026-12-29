@@ -5,13 +5,13 @@ description: Write Perl code with automatic version detection and skill dispatch
 
 # perl:write-perl
 
-The primary entry point for writing Perl code. Detects the active Perl
-version and dispatches to the appropriate version-specific writing skill.
+This command is the primary entry point to write Perl code. It detects the
+active Perl version and dispatches to the writing skill for that version.
 
 ## Process
 
-1. Invoke `perl:require-toolchain` to verify a backend is configured.
-2. Invoke `perl:detect-version` to determine the target Perl version.
+1. Invoke `perl:require-toolchain` to make sure that a backend is configured.
+2. Invoke `perl:detect-version` to find the target Perl version.
 3. Dispatch to the recommended writing skill:
 
 | Detected version | Skill |
@@ -23,9 +23,9 @@ version and dispatches to the appropriate version-specific writing skill.
 | 5.36.x | `perl:write-5.36` |
 | < 5.36 or CPAN dist | `perl:write-toolchain` |
 
-4. Follow the dispatched skill's conventions for all code written in
-   this session.
+4. Obey the conventions of that skill for all code that you write in this
+   session.
 
 If `perl:detect-version` returns "unknown" and the user confirms a version,
-dispatch accordingly. If the user declines to specify, default to
-`perl:write-5.44` (highest available).
+dispatch to the skill for that version. If the user does not want to specify a
+version, use `perl:write-5.44`, the highest available.

@@ -1,13 +1,13 @@
 ---
 name: using-pvm
-description: PVM install procedure and capability map — the reference Perl toolchain backend for all perl-development skills
+description: PVM install procedure and capability map. PVM is the reference Perl toolchain backend for all perl-development skills
 ---
 
 # perl:using-pvm
 
-PVM is the reference Perl toolchain backend. This skill is self-contained:
-it knows how to install PVM and how to use all four PVM components once
-installed. All other skills that need to run Perl include this capability map.
+PVM is the reference Perl toolchain backend. This skill is self-contained. It
+tells you how to install PVM and how to use all four PVM components after that.
+All other skills that must run Perl include this capability map.
 
 ## Installation
 
@@ -18,7 +18,7 @@ OS=$(uname -s | tr '[:upper:]' '[:lower:]')   # linux or darwin
 ARCH=$(uname -m)                               # x86_64 or arm64/aarch64
 ```
 
-Normalize architecture:
+Normalize the name of the architecture:
 
 ```bash
 case "$ARCH" in
@@ -39,14 +39,14 @@ Supported platforms:
 | `darwin` | `x86_64` | `pvm-darwin-amd64` |
 | `darwin` | `arm64` | `pvm-darwin-arm64` |
 
-Windows (PowerShell) is out of scope for v0.1.
+Version v0.1 does not include Windows (PowerShell).
 
 ### Step 2: Confirm with user
 
 > "PVM is not installed. I'll download `pvm-${OS}-${ARCH}` from GitHub
 > releases and place it in `~/.local/bin/`. Install now?"
 
-Wait for confirmation before proceeding.
+Do not continue until the user confirms.
 
 ### Step 3: Download and install
 
@@ -89,7 +89,8 @@ fi
 pvm self symlinks create
 ```
 
-This creates `pvx`, `pvi`, and `psc` alongside the `pvm` binary.
+This command creates `pvx`, `pvi`, and `psc` in the same directory as the `pvm`
+binary.
 
 ### Step 6: Verify
 
@@ -99,12 +100,12 @@ pvx --version
 psc --version
 ```
 
-All must succeed. If any fail, report the specific error — do not silently
-continue.
+All three commands must succeed. If a command fails, report the specific error.
+Do not continue without a report.
 
 ## Capability Map
 
-Once installed, use these commands:
+After you install PVM, use these commands:
 
 | Capability | Command |
 |---|---|

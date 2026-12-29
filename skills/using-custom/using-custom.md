@@ -1,19 +1,19 @@
 ---
 name: using-custom
-description: Manual capability table for bespoke or corporate Perl setups — prompts user to fill in commands, writes result to CLAUDE.md
+description: Manual capability table for bespoke or corporate Perl setups. Asks the user for the commands and writes the result to CLAUDE.md
 ---
 
 # perl:using-custom
 
-For bespoke or corporate Perl setups where PVM, plenv, and perlbrew are not
-in use. During `perl:setup`, if the user selects "Other", this skill prompts
-them to fill in the capability table manually. The result is written to the
+This skill is for bespoke or corporate Perl setups that do not use PVM, plenv,
+or perlbrew. `perl:setup` uses it when the user selects "Other". The skill asks
+the user to fill in the capability table manually. It writes the result to the
 project's CLAUDE.md.
 
 ## Process
 
-Present this table and ask the user to fill in each capability with the
-concrete command their setup uses:
+Show this table to the user. Ask the user to fill in each capability with the
+exact command that their setup uses:
 
 ```markdown
 ## Toolchain: Custom
@@ -31,13 +31,13 @@ Fill in commands for your Perl setup:
 | Parse source | ___________________ |
 ```
 
-If the user leaves a capability blank, record it as "N/A" — not all setups
-support all capabilities (e.g., a corporate setup may not allow installing
-new Perl versions).
+If the user leaves a capability blank, record it as "N/A". Some setups do not
+support all capabilities. For example, a corporate setup may not let the user
+install new Perl versions.
 
 ## CLAUDE.md Injection
 
-Once the table is filled in, append this block to the project's CLAUDE.md:
+When the table is complete, append this block to the project's CLAUDE.md:
 
 ```markdown
 ## Perl Development
@@ -57,5 +57,5 @@ Once the table is filled in, append this block to the project's CLAUDE.md:
 | Parse source | {user-provided} |
 ```
 
-The `<!-- Backend: custom -->` comment is machine-readable —
-`perl:require-toolchain` reads it to determine which capability map to use.
+A machine can read the `<!-- Backend: custom -->` comment.
+`perl:require-toolchain` reads it to find which capability map to use.

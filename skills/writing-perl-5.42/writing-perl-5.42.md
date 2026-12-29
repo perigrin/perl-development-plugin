@@ -8,7 +8,7 @@ I'm using the perl:write-5.42 skill to write modern Perl code.
 
 ## Prerequisites
 
-Include `perl:require-toolchain` to verify a backend is configured.
+Include `perl:require-toolchain` to make sure that a backend is configured.
 
 ## Standard Boilerplate
 
@@ -17,8 +17,8 @@ use 5.42.0;
 use utf8;
 ```
 
-`use utf8` is required — Perl 5.42 defaults to ASCII source encoding. Without
-it, non-ASCII characters in source code produce errors.
+`use utf8` is required, because the default source encoding of Perl 5.42 is
+ASCII. Without it, non-ASCII characters in source code cause errors.
 
 ## Key Features (5.42)
 
@@ -39,11 +39,11 @@ class Point {
 }
 ```
 
-- `:reader` generates a read accessor named after the field (minus `$`)
-- `:writer` generates a write accessor (new in 5.42)
-- `:param` allows setting the field via constructor
-- `no warnings 'experimental::class'` is required until the feature stabilizes
-- Do NOT use `Feature::Compat::Class` — native class syntax is correct on 5.42
+- `:reader` generates a read accessor. It has the name of the field without the `$`.
+- `:writer` generates a write accessor (new in 5.42).
+- `:param` lets the constructor set the field.
+- `no warnings 'experimental::class'` is required until the feature is stable.
+- Do NOT use `Feature::Compat::Class`. Native class syntax is correct on 5.42.
 
 ### Lexical Methods (new in 5.42)
 
@@ -61,12 +61,13 @@ class Parser {
 }
 ```
 
-`my method` declares a lexically-scoped method. Use for implementation
+`my method` declares a method with lexical scope. Use it for implementation
 details that should not be part of the public or inherited API.
 
 ### Auto-exported Builtins
 
-The `:5.42` bundle auto-exports builtins. No explicit import needed:
+The `:5.42` bundle exports builtins automatically. An explicit import is not
+necessary:
 
 ```perl
 my $val = true;
@@ -75,7 +76,7 @@ my $addr = refaddr($ref);
 my $trimmed = trim($input);
 ```
 
-Available: `true`, `false`, `blessed`, `refaddr`, `ceil`, `floor`,
+These are available: `true`, `false`, `blessed`, `refaddr`, `ceil`, `floor`,
 `trim`, `indexed`, `is_bool`, `is_weak`, `weaken`, `unweaken`.
 
 ### Signatures
@@ -90,8 +91,8 @@ sub transform ($data, @rest) {
 }
 ```
 
-Signatures are stable and non-experimental in 5.42. Use them for all
-subs and methods.
+Signatures are stable in 5.42, and are not experimental. Use them for all subs
+and methods.
 
 ### Postfix Dereferencing
 
@@ -101,27 +102,27 @@ my %lookup = $hashref->%*;
 my @slice = $hashref->@{qw(foo bar)};
 ```
 
-Use postfix dereference consistently. Do not mix `@$ref` and `$ref->@*`
+Use postfix dereference everywhere. Do not mix `@$ref` and `$ref->@*`
 in the same codebase.
 
 ## What NOT to Do
 
-- Do not use `Feature::Compat::Class` — native class is correct on 5.42
-- Do not use `@_` extraction — use signatures
-- Do not use `1`/`0` for booleans — use `true`/`false`
-- Do not use `print` — use `say`
-- Do not use `@$ref` — use `$ref->@*`
-- Avoid operator overloading in performance-sensitive code — it carries
+- Do not use `Feature::Compat::Class`. Native class is correct on 5.42.
+- Do not use `@_` extraction. Use signatures.
+- Do not use `1`/`0` for booleans. Use `true`/`false`.
+- Do not use `print`. Use `say`.
+- Do not use `@$ref`. Use `$ref->@*`.
+- Avoid operator overloading in performance-sensitive code, because it has a
   real runtime cost. Prefer explicit methods.
 
 ## Corrections from superpowers `writing-perl-5.42.0`
 
-This skill migrates from the superpowers `writing-perl-5.42.0` skill with
-these corrections applied:
+This skill replaces the superpowers `writing-perl-5.42.0` skill. It has these
+corrections:
 
-- `Feature::Compat::Class` is not used on 5.42 — native class is correct
-- Operator overloading runtime cost is documented
-- `no warnings 'experimental::class'` is explicitly required
-- `use utf8` requirement is emphasized (5.42 ASCII source default)
-- `:writer` field attribute documented (new in 5.42)
-- Lexical methods `my method` documented (new in 5.42)
+- It does not use `Feature::Compat::Class` on 5.42, because native class is correct.
+- It gives the runtime cost of operator overloading.
+- It says explicitly that `no warnings 'experimental::class'` is required.
+- It emphasizes that `use utf8` is required (5.42 ASCII source default).
+- It describes the `:writer` field attribute (new in 5.42).
+- It describes lexical methods, `my method` (new in 5.42).

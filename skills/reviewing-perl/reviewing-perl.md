@@ -8,7 +8,7 @@ I'm using the perl:review skill for Perl static analysis.
 
 ## Prerequisites
 
-Include `perl:require-toolchain` to verify a backend is configured.
+Include `perl:require-toolchain` to make sure that a backend is configured.
 
 ## Commands
 
@@ -32,8 +32,8 @@ theme = core
 
 ## What to Flag
 
-Version-aware idiom checking — flag these patterns based on the project's
-target Perl version:
+The idioms to flag depend on the Perl version that the project targets. Flag
+these patterns:
 
 | Pattern | Flag when | Replacement |
 |---|---|---|
