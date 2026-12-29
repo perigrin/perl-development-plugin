@@ -12,10 +12,23 @@ Include `perl-development:require-toolchain` to make sure that a backend is conf
 ## PVM Module Commands
 
 ```bash
-pvm module install Mojolicious      # Install a specific module
-pvm module install                  # Install all from cpanfile
-pvm module list | grep Module       # Check if installed
+command pvm module install --notest Mojolicious   # Install a specific module
+command pvm module install --notest               # Install all from cpanfile
 ```
+
+In a project, PVM installs modules into `local/`. `--notest` skips the tests of the
+modules, not the tests of the project. Without it, one failed test of a dependency
+stops the installation.
+
+To find out if a module is installed, load it:
+
+```bash
+PERL=$(command pvm perl resolve 2>/dev/null | sed -n 's/.*Path: //p')
+PERL5LIB="$PWD/local/lib/perl5" "$PERL" -MMojolicious -e 'print "$Mojolicious::VERSION\n"'
+```
+
+PVM 1.0.0-rc78 and earlier ignore the versions in cpanfile, and write a
+`cpanfile.snapshot` that is not true. See "Limits" in `perl-development:using-pvm`.
 
 ## cpanfile Format
 

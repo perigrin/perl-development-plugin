@@ -12,10 +12,21 @@ Include `perl-development:require-toolchain` to make sure that a backend is conf
 ## Commands
 
 ```bash
-perltidy -b lib/**/*.pm t/**/*.t    # Format in-place
-perlcritic --severity 3 lib/         # Standard review
-perlcritic --severity 1 lib/         # Pre-release deep review
+PERL=$(command pvm perl resolve 2>/dev/null | sed -n 's/.*Path: //p')
+export PERL5LIB="$PWD/local/lib/perl5" PATH="$PWD/local/bin:$PATH"
+psc check -I lib -I local/lib/perl5 lib/        # Type check
+find lib t -name "*.pm" -o -name "*.t" | xargs "$PERL" -S perltidy -b   # Format in-place
+"$PERL" -S perlcritic --severity 3 lib/         # Standard review
+"$PERL" -S perlcritic --severity 1 lib/         # Pre-release deep review
 ```
+
+`psc check` reports operands and arguments of the wrong type. It exits with 1 if it
+reports an error or a warning. If it reports nothing, that does not prove that the
+code is correct: it does not find undeclared variables or missing modules. Run
+`"$PERL" -Ilib -wc <file>` for those.
+
+If `perltidy` or `perlcritic` is not there, ask the user before you install it:
+`command pvm module install --notest Perl::Tidy Perl::Critic`.
 
 ## Standard .perlcriticrc
 
