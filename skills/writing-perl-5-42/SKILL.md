@@ -1,14 +1,13 @@
 ---
-name: writing-perl-5.42
-description: Write modern Perl 5.42 code with native feature class, :writer/:reader field attributes, lexical methods, and auto-exported builtins
-trigger: When perl:detect-version identifies Perl 5.42.x as the target version
+name: writing-perl-5-42
+description: Write modern Perl 5.42 code with native feature class, :writer/:reader field attributes, lexical methods, and auto-exported builtins. Use when perl-development:detect-version identifies Perl 5.42.x as the target version
 ---
 
-I'm using the perl:write-5.42 skill to write modern Perl code.
+I'm using the perl-development:writing-perl-5-42 skill to write modern Perl code.
 
 ## Prerequisites
 
-Include `perl:require-toolchain` to make sure that a backend is configured.
+Include `perl-development:require-toolchain` to make sure that a backend is configured.
 
 ## Standard Boilerplate
 

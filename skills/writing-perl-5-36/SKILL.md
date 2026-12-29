@@ -1,14 +1,13 @@
 ---
-name: writing-perl-5.36
-description: Write Perl 5.36 code with stable signatures, no native class — use Moo/Moose/Object::Pad or Feature::Compat::Class for OO
-trigger: When perl:detect-version identifies Perl 5.36.x as the target version
+name: writing-perl-5-36
+description: Write Perl 5.36 code with stable signatures, no native class — use Moo/Moose/Object::Pad or Feature::Compat::Class for OO. Use when perl-development:detect-version identifies Perl 5.36.x as the target version
 ---
 
-I'm using the perl:write-5.36 skill to write Perl 5.36 code.
+I'm using the perl-development:writing-perl-5-36 skill to write Perl 5.36 code.
 
 ## Prerequisites
 
-Include `perl:require-toolchain` to make sure that a backend is configured.
+Include `perl-development:require-toolchain` to make sure that a backend is configured.
 
 ## Standard Boilerplate
 

@@ -1,14 +1,13 @@
 ---
-name: writing-perl-5.40
-description: Write Perl 5.40 code with experimental feature class, auto-exported builtins, and signatures — minimum reliable version for native class syntax
-trigger: When perl:detect-version identifies Perl 5.40.x as the target version
+name: writing-perl-5-40
+description: Write Perl 5.40 code with experimental feature class, auto-exported builtins, and signatures — minimum reliable version for native class syntax. Use when perl-development:detect-version identifies Perl 5.40.x as the target version
 ---
 
-I'm using the perl:write-5.40 skill to write Perl 5.40 code.
+I'm using the perl-development:writing-perl-5-40 skill to write Perl 5.40 code.
 
 ## Prerequisites
 
-Include `perl:require-toolchain` to make sure that a backend is configured.
+Include `perl-development:require-toolchain` to make sure that a backend is configured.
 
 ## Standard Boilerplate
 

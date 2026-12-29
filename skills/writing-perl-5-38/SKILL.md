@@ -1,14 +1,13 @@
 ---
-name: writing-perl-5.38
-description: Write Perl 5.38 code with Feature::Compat::Class (not native class), explicit builtin imports, and signatures
-trigger: When perl:detect-version identifies Perl 5.38.x as the target version
+name: writing-perl-5-38
+description: Write Perl 5.38 code with Feature::Compat::Class (not native class), explicit builtin imports, and signatures. Use when perl-development:detect-version identifies Perl 5.38.x as the target version
 ---
 
-I'm using the perl:write-5.38 skill to write Perl 5.38 code.
+I'm using the perl-development:writing-perl-5-38 skill to write Perl 5.38 code.
 
 ## Prerequisites
 
-Include `perl:require-toolchain` to make sure that a backend is configured.
+Include `perl-development:require-toolchain` to make sure that a backend is configured.
 
 ## Standard Boilerplate
 

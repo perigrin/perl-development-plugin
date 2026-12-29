@@ -1,14 +1,13 @@
 ---
-name: writing-perl-5.44
-description: Write modern Perl 5.44 code with native feature class, named signature parameters, lexical methods, and auto-exported builtins
-trigger: When perl:detect-version identifies Perl 5.44.x as the target version
+name: writing-perl-5-44
+description: Write modern Perl 5.44 code with native feature class, named signature parameters, lexical methods, and auto-exported builtins. Use when perl-development:detect-version identifies Perl 5.44.x as the target version
 ---
 
-I'm using the perl:write-5.44 skill to write modern Perl code.
+I'm using the perl-development:writing-perl-5-44 skill to write modern Perl code.
 
 ## Prerequisites
 
-Include `perl:require-toolchain` to make sure that a backend is configured.
+Include `perl-development:require-toolchain` to make sure that a backend is configured.
 
 If 5.44 is not installed, ask the user before you install it. Use the "Install
 latest stable" capability of the backend. That capability can build Perl from

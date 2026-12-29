@@ -3,10 +3,10 @@ name: using-custom
 description: Manual capability table for bespoke or corporate Perl setups. Asks the user for the commands and writes the result to CLAUDE.md
 ---
 
-# perl:using-custom
+# perl-development:using-custom
 
 This skill is for bespoke or corporate Perl setups that do not use PVM, plenv,
-or perlbrew. `perl:setup` uses it when the user selects "Other". The skill asks
+or perlbrew. `perl-development:setup` uses it when the user selects "Other". The skill asks
 the user to fill in the capability table manually. It writes the result to the
 project's CLAUDE.md.
 
@@ -58,4 +58,4 @@ When the table is complete, append this block to the project's CLAUDE.md:
 ```
 
 A machine can read the `<!-- Backend: custom -->` comment.
-`perl:require-toolchain` reads it to find which capability map to use.
+`perl-development:require-toolchain` reads it to find which capability map to use.
