@@ -41,6 +41,6 @@ these patterns:
 | `print` instead of `say` | 5.10+ | Use `say` |
 | `1`/`0` for booleans | 5.40+ (`true`/`false` available) | Use `true`/`false` |
 | Missing `use utf8` | 5.42 files with non-ASCII | Add `use utf8` |
-| `Feature::Compat::Class` | 5.38+ code | Use native `feature 'class'` (5.40+ preferred) |
+| `Feature::Compat::Class` | 5.40+ code | Use native `feature 'class'` |
 | Operator overloading | Performance-sensitive paths | Prefer explicit methods |
 | `@$ref` dereferencing | 5.20+ | Use `$ref->@*` |

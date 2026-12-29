@@ -26,7 +26,7 @@ ASCII. Without it, non-ASCII characters in source code cause errors.
 ```perl
 use 5.42.0;
 use utf8;
-no warnings 'experimental::class';
+use experimental 'class';
 
 class Point {
     field $x :param :reader :writer;
@@ -41,7 +41,7 @@ class Point {
 - `:reader` generates a read accessor. It has the name of the field without the `$`.
 - `:writer` generates a write accessor (new in 5.42).
 - `:param` lets the constructor set the field.
-- `no warnings 'experimental::class'` is required until the feature is stable.
+- `use experimental 'class'` is required until the feature is stable. It enables the feature and suppresses the warning. `no warnings 'experimental::class'` does not enable it.
 - Do NOT use `Feature::Compat::Class`. Native class syntax is correct on 5.42.
 
 ### Lexical Methods (new in 5.42)
@@ -54,7 +54,7 @@ class Parser {
     }
 
     method parse ($input) {
-        my @tokens = $self->_tokenize($input);
+        my @tokens = $self->&_tokenize($input);
         ...
     }
 }
@@ -62,6 +62,9 @@ class Parser {
 
 `my method` declares a method with lexical scope. Use it for implementation
 details that should not be part of the public or inherited API.
+
+Call it with `->&`. `$self->_tokenize` does a usual method lookup and does not
+find it.
 
 ### Auto-exported Builtins
 
@@ -75,8 +78,10 @@ my $addr = refaddr($ref);
 my $trimmed = trim($input);
 ```
 
-These are available: `true`, `false`, `blessed`, `refaddr`, `ceil`, `floor`,
-`trim`, `indexed`, `is_bool`, `is_weak`, `weaken`, `unweaken`.
+These are available: `true`, `false`, `blessed`, `refaddr`, `reftype`, `ceil`,
+`floor`, `trim`, `indexed`, `is_tainted`, `is_weak`, `weaken`, `unweaken`.
+
+`is_bool` is still experimental, and needs `use builtin qw(is_bool)`.
 
 ### Signatures
 
@@ -121,7 +126,7 @@ corrections:
 
 - It does not use `Feature::Compat::Class` on 5.42, because native class is correct.
 - It gives the runtime cost of operator overloading.
-- It says explicitly that `no warnings 'experimental::class'` is required.
+- It says explicitly that `use experimental 'class'` is required.
 - It emphasizes that `use utf8` is required (5.42 ASCII source default).
 - It describes the `:writer` field attribute (new in 5.42).
 - It describes lexical methods, `my method` (new in 5.42).
