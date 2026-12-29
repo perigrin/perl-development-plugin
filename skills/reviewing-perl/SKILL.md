@@ -1,14 +1,13 @@
 ---
 name: reviewing-perl
-description: Static analysis and code review with perltidy, perlcritic, and version-aware idiom checking
-trigger: When reviewing Perl code for quality, style, or correctness
+description: Static analysis and code review with perltidy, perlcritic, and version-aware idiom checking. Use when reviewing Perl code for quality, style, or correctness
 ---
 
-I'm using the perl:review skill for Perl static analysis.
+I'm using the perl-development:reviewing-perl skill for Perl static analysis.
 
 ## Prerequisites
 
-Include `perl:require-toolchain` to make sure that a backend is configured.
+Include `perl-development:require-toolchain` to make sure that a backend is configured.
 
 ## Commands
 

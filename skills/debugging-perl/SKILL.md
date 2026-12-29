@@ -1,14 +1,13 @@
 ---
 name: debugging-perl
-description: Systematic Perl debugging using psc, pvx, and standard diagnostic tools
-trigger: When debugging Perl code, test failures, or runtime errors
+description: Systematic Perl debugging using psc, pvx, and standard diagnostic tools. Use when debugging Perl code, test failures, or runtime errors
 ---
 
-I'm using the perl:debug skill for systematic Perl debugging.
+I'm using the perl-development:debugging-perl skill for systematic Perl debugging.
 
 ## Prerequisites
 
-Include `perl:require-toolchain` to make sure that a backend is configured.
+Include `perl-development:require-toolchain` to make sure that a backend is configured.
 
 ## Tool Hierarchy (PVM backend)
 

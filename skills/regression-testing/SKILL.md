@@ -1,14 +1,13 @@
 ---
 name: regression-testing
-description: Run tests against a matrix of Perl versions using PVM's binary cache — named matrices, version justifications, failure triage
-trigger: When testing across multiple Perl versions for compatibility
+description: Run tests against a matrix of Perl versions using PVM's binary cache — named matrices, version justifications, failure triage. Use when testing across multiple Perl versions for compatibility
 ---
 
-I'm using the perl:regression-test skill to test across Perl versions.
+I'm using the perl-development:regression-testing skill to test across Perl versions.
 
 ## Prerequisites
 
-Include `perl:require-toolchain` to make sure that a backend is configured.
+Include `perl-development:require-toolchain` to make sure that a backend is configured.
 
 This skill requires PVM. Its binary cache holds compiled Perl binaries that
 download in seconds, and this makes a 7-version matrix practical. Perlbrew and

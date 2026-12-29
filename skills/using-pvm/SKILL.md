@@ -3,7 +3,7 @@ name: using-pvm
 description: PVM install procedure and capability map. PVM is the reference Perl toolchain backend for all perl-development skills
 ---
 
-# perl:using-pvm
+# perl-development:using-pvm
 
 PVM is the reference Perl toolchain backend. This skill is self-contained. It
 tells you how to install PVM and how to use all four PVM components after that.

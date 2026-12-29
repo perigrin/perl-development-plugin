@@ -1,14 +1,13 @@
 ---
 name: testing-perl
-description: Write and run Perl tests using Test2::V0 — TDD workflow, real-data testing, Test::More migration
-trigger: When writing or running Perl tests
+description: Write and run Perl tests using Test2::V0 — TDD workflow, real-data testing, Test::More migration. Use when writing or running Perl tests
 ---
 
-I'm using the perl:test skill to write Perl tests.
+I'm using the perl-development:testing-perl skill to write Perl tests.
 
 ## Prerequisites
 
-Include `perl:require-toolchain` to make sure that a backend is configured.
+Include `perl-development:require-toolchain` to make sure that a backend is configured.
 
 ## Standard Boilerplate
 

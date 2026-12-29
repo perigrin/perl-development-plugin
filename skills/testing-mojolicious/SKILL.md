@@ -1,14 +1,13 @@
 ---
 name: testing-mojolicious
-description: Test Mojolicious web applications with Test::Mojo — HTTP, JSON, DOM, HTMX assertions
-trigger: When testing a Mojolicious application
+description: Test Mojolicious web applications with Test::Mojo — HTTP, JSON, DOM, HTMX assertions. Use when testing a Mojolicious application
 ---
 
-I'm using the perl:test-mojolicious skill for Mojolicious testing.
+I'm using the perl-development:testing-mojolicious skill for Mojolicious testing.
 
 ## Prerequisites
 
-Include `perl:require-toolchain` to make sure that a backend is configured.
+Include `perl-development:require-toolchain` to make sure that a backend is configured.
 
 ## Testing Strategy
 
