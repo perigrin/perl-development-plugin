@@ -17,11 +17,11 @@ skills/
   require-toolchain/    shared dependency gate for runtime skills
   using-pvm/            PVM backend: install procedure + capability map
   using-custom/         manual capability table for non-PVM setups
-  writing-perl-5.44/    modern Perl 5.44 code generation
-  writing-perl-5.42/    Perl 5.42 code generation
-  writing-perl-5.40/    Perl 5.40 code generation
-  writing-perl-5.38/    Perl 5.38 code generation
-  writing-perl-5.36/    Perl 5.36 code generation
+  writing-perl-5-44/    modern Perl 5.44 code generation
+  writing-perl-5-42/    Perl 5.42 code generation
+  writing-perl-5-40/    Perl 5.40 code generation
+  writing-perl-5-38/    Perl 5.38 code generation
+  writing-perl-5-36/    Perl 5.36 code generation
   writing-perl-toolchain/  CPAN/toolchain code targeting 5.20+
   testing-perl/         Test2::V0 testing patterns
   testing-mojolicious/  Mojolicious-specific testing (Test::Mojo, Test2::MojoX)
@@ -29,32 +29,38 @@ skills/
   managing-perl-deps/   CPAN dependency management via cpanfile
   reviewing-perl/       perlcritic, perltidy, static analysis
   regression-testing/   version matrix testing via PVM binary cache
+  using-nytprof/        profiling with Devel::NYTProf
 commands/
-  setup.md              → perl:setup
-  write-perl.md         → perl:detect-version + appropriate write skill
-  test-perl.md          → perl:test
-  test-mojolicious.md   → perl:test-mojolicious
-  debug-perl.md         → perl:debug
-  manage-deps.md        → perl:manage-deps
-  review-perl.md        → perl:review
-  regression-test.md    → perl:regression-test
+  write-perl.md         → detect-version + appropriate write skill
+  test-perl.md          → testing-perl
+  test-mojolicious.md   → testing-mojolicious
+  debug-perl.md         → debugging-perl
+  manage-deps.md        → managing-perl-deps
+  review-perl.md        → reviewing-perl
+  regression-test.md    → regression-testing
 ```
 
 ## Developing Skills
 
-Each skill is a markdown file in `skills/<name>/<name>.md` with YAML frontmatter:
+Each skill is `skills/<name>/SKILL.md`, with YAML frontmatter. Claude Code loads no
+other file name. Use only lowercase letters, digits and hyphens in `<name>`, since
+it changes other characters to hyphens:
 
 ```yaml
 ---
 name: skill-name
-description: One-line description of what the skill does
+description: One line that says what the skill does. Use when ...
 ---
 ```
 
+Claude Code selects a skill from its description, so say there when to use it. Refer to
+a skill by its full name, `perl-development:<name>`. A command must not have the name
+of a skill. `claude plugin validate .` lists the skills and commands that it finds.
+
 Skills follow these conventions:
 
-- **Self-announcing:** Each skill prints "I'm using the perl:<name> skill..." at invocation
-- **Prerequisites:** Runtime skills include `perl:require-toolchain` to verify a backend is configured
+- **Self-announcing:** Each skill prints "I'm using the perl-development:<name> skill..." at invocation
+- **Prerequisites:** Runtime skills include `perl-development:require-toolchain` to verify a backend is configured
 - **Version-aware:** Writing skills are version-specific; the `write-perl.md` command handles dispatch
 
 ## Simplified Technical English
@@ -109,9 +115,9 @@ Skills are tested by invoking them against the four validation repositories:
 
 See the plugin PRD's "Community Contribution Path" section. The key steps:
 
-1. Create `skills/using-<backend>/using-<backend>.md` with install procedure and capability table
-2. Update `perl:setup` to offer it as an option
-3. Update `perl:require-toolchain` to recognize `<!-- Backend: <backend> -->`
+1. Create `skills/using-<backend>/SKILL.md` with install procedure and capability table
+2. Update `perl-development:setup` to offer it as an option
+3. Update `perl-development:require-toolchain` to recognize `<!-- Backend: <backend> -->`
 
 ## License
 
