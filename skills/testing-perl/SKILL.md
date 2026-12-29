@@ -37,10 +37,13 @@ done_testing;
 ## Running Tests (PVM backend)
 
 ```bash
-pvx prove -lr t/                    # Run all tests
-pvx prove -lv t/unit/specific.t     # Run one test verbose
-pvx yath t/                         # Alternative runner
+PERL=$(command pvm perl resolve 2>/dev/null | sed -n 's/.*Path: //p')
+export PERL5LIB="$PWD/local/lib/perl5"
+"$PERL" -S prove -lr t/                    # Run all tests
+"$PERL" -S prove -lv t/unit/specific.t     # Run one test verbose
 ```
+
+Read the number of tests in the output. A run that finds no tests is not a pass.
 
 ## TDD Workflow
 

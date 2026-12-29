@@ -1,125 +1,138 @@
 ---
 name: using-pvm
-description: PVM install procedure and capability map. PVM is the reference Perl toolchain backend for all perl-development skills
+description: How to install PVM and how to run perl, tests and modules with it. PVM is the reference Perl toolchain backend. Use before you run perl, prove, or a CPAN tool in a project that uses PVM
 ---
 
 # perl-development:using-pvm
 
-PVM is the reference Perl toolchain backend. This skill is self-contained. It
-tells you how to install PVM and how to use all four PVM components after that.
-All other skills that must run Perl include this capability map.
+PVM is the reference Perl toolchain backend. This skill tells you how to install
+PVM and how to use it. All other skills that must run Perl include this skill.
+
+The commands here were run on PVM 1.0.0-rc78.
 
 ## Installation
 
-### Step 1: Detect platform
+### Step 1: Look for PVM
 
 ```bash
-OS=$(uname -s | tr '[:upper:]' '[:lower:]')   # linux or darwin
-ARCH=$(uname -m)                               # x86_64 or arm64/aarch64
+command pvm version
 ```
 
-Normalize the name of the architecture:
-
-```bash
-case "$ARCH" in
-  x86_64)           ARCH="amd64" ;;
-  arm64|aarch64)    ARCH="arm64" ;;
-  *)
-    echo "Unsupported architecture: $ARCH"
-    exit 1 ;;
-esac
-```
-
-Supported platforms:
-
-| `uname -s` | `uname -m` | Binary name |
-|---|---|---|
-| `linux` | `x86_64` | `pvm-linux-amd64` |
-| `linux` | `arm64` / `aarch64` | `pvm-linux-arm64` |
-| `darwin` | `x86_64` | `pvm-darwin-amd64` |
-| `darwin` | `arm64` | `pvm-darwin-arm64` |
-
-Version v0.1 does not include Windows (PowerShell).
+If this prints a version, PVM is installed. Go to "Run perl".
 
 ### Step 2: Confirm with user
 
-> "PVM is not installed. I'll download `pvm-${OS}-${ARCH}` from GitHub
-> releases and place it in `~/.local/bin/`. Install now?"
+> "PVM is not installed. I'll run its installer from https://pvm.tools, which
+> puts `pvm`, `pvx`, `pm` and `psc` in `~/.local/bin/`. Install now?"
 
 Do not continue until the user confirms.
 
-### Step 3: Download and install
+### Step 3: Install
 
 ```bash
-INSTALL_DIR="$HOME/.local/bin"
-mkdir -p "$INSTALL_DIR"
-
-# Resolve the latest release tag (including pre-releases) via GitHub API.
-VERSION=$(curl -fsSL "https://api.github.com/repos/perigrin/pvm/releases" \
-  | grep '"tag_name"' | head -1 | sed 's/.*"tag_name": *"\(.*\)".*/\1/')
-VERSION_NUM=${VERSION#v}
-
-ASSET="pvm-${VERSION_NUM}-${OS}-${ARCH}.tar.gz"
-URL="https://github.com/perigrin/pvm/releases/download/${VERSION}/${ASSET}"
-
-curl -fsSL "$URL" -o "/tmp/${ASSET}"
-tar -xzf "/tmp/${ASSET}" -C /tmp
-# The tarball contains a binary named pvm-<version>-<os>-<arch>.
-BINARY=$(ls /tmp/pvm-*-${OS}-${ARCH} 2>/dev/null | head -1)
-chmod +x "$BINARY"
-mv "$BINARY" "${INSTALL_DIR}/pvm"
-
-rm -f "/tmp/${ASSET}"
+curl -fsSL https://pvm.tools/install.sh | sh
 ```
 
-### Step 4: PATH check
+The installer supports Linux (amd64, arm64) and macOS (arm64). It stops with a
+message on other systems. To use a different directory, set `PVM_INSTALL_DIR`.
+
+### Step 4: Verify
 
 ```bash
-if ! echo "$PATH" | grep -q "$INSTALL_DIR"; then
-    echo "$INSTALL_DIR is not in your PATH."
-    echo "Add this to your shell profile (~/.bashrc, ~/.zshrc, etc.):"
-    echo '  export PATH="$HOME/.local/bin:$PATH"'
-    echo "Then reload your shell or run: export PATH=\"\$HOME/.local/bin:\$PATH\""
-fi
-```
-
-### Step 5: Create symlinks
-
-```bash
-pvm self symlinks create
-```
-
-This command creates `pvx`, `pvi`, and `psc` in the same directory as the `pvm`
-binary.
-
-### Step 6: Verify
-
-```bash
-pvm version
-pvx --version
+export PATH="$HOME/.local/bin:$PATH"
+command pvm version
 psc --version
 ```
 
-All three commands must succeed. If a command fails, report the specific error.
+The two commands must succeed. If a command fails, report the specific error.
 Do not continue without a report.
+
+If `~/.local/bin` is not in the user's PATH, tell the user to add it to their
+shell profile. Do not edit the profile without permission.
+
+## Run perl
+
+**Warning:** Write `command pvm`, not `pvm`. PVM's shell integration defines a
+function with the name `pvm`. That function can fail in the shell of an agent
+with "permission denied".
+
+Find the perl of the project, and run that perl by its path. Do this at the
+start of each shell command, because an agent's shell does not keep variables:
+
+```bash
+PERL=$(command pvm perl resolve 2>/dev/null | sed -n 's/.*Path: //p')
+export PERL5LIB="$PWD/local/lib/perl5" PATH="$PWD/local/bin:$PATH"
+```
+
+`PERL` is the perl that `.perl-version` names. `local/` is where PVM installs the
+modules of a project. Then use these commands:
+
+```bash
+"$PERL" -S prove -lr t/              # All tests
+"$PERL" -S prove -lv t/some.t        # One test, verbose
+"$PERL" -Ilib bin/script.pl          # A script
+"$PERL" -Ilib -wc lib/My/Module.pm   # A syntax check
+"$PERL" -S perltidy -b lib/My/Module.pm
+```
+
+`-S` finds the program in the PATH and runs it with this perl. Do not run
+`prove`, `perltidy` or `perlcritic` directly. Their `#!` line can name another
+perl, or a perl that is not there.
+
+### A specific version
+
+```bash
+version=5.42.0
+PERL=$(command pvm perl resolve "$version" 2>/dev/null | sed -n 's/.*Path: //p')
+[ -n "$PERL" ] && [ "$("$PERL" -e 'printf "%vd", $^V')" = "$version" ] || echo "$version is not installed"
+```
+
+**Warning:** Always do this check. If the version is not installed, `resolve` can
+give the path of a different perl and report no error.
 
 ## Capability Map
 
-When PVM is installed, use these commands:
-
 | Capability | Command |
 |---|---|
-| Install Perl version | `pvm install <version>` |
-| Install latest stable Perl | `pvm install latest` |
-| Available (upstream) versions | `pvm available` |
-| Switch Perl version | `PVM_PERL_VERSION=<ver>` or `.perl-version` file |
-| Current version | `pvm current` |
-| Installed versions | `pvm versions` |
-| Install CPAN module | `pvm module install <Module>` |
-| Install from cpanfile | `pvm module install` |
-| Run script isolated | `pvx <script>` |
-| Run under a specific version | `pvm run -p <version> <script>` |
-| Run tests | `pvx prove -lr t/` |
-| Parse source / AST | `psc parse <file>` |
-| Analyze dependencies | `psc analyze lib/` |
-| Regression matrix | `PVM_PERL_VERSION=<ver> pvx prove -lr t/` |
+| Install Perl version | `command pvm install <version>` |
+| Install latest stable Perl | `command pvm install latest` |
+| Available (upstream) versions | `command pvm available` |
+| Installed versions | `command pvm versions` |
+| Current version | `command pvm current` |
+| Switch Perl version | Write the version to `.perl-version` |
+| Path of the perl | `command pvm perl resolve [version]`, on the line `Path:` |
+| Install CPAN module | `command pvm module install --notest <Module>` |
+| Install from cpanfile | `command pvm module install --notest` |
+| Is a module installed | `"$PERL" -M<Module> -e1` |
+| Run a script | `"$PERL" -Ilib <script>` |
+| Run all tests | `"$PERL" -S prove -lr t/`, or `command pvm test` |
+| Check types | `psc check -I lib -I local/lib/perl5 lib/` |
+| Parse source / AST | `psc parse --format sexpr <file>` |
+| List the modules a file uses | `psc analyze lib/` |
+| Regression matrix | See `perl-development:regression-testing` |
+
+`command pvm install` downloads a compiled perl when there is one for the
+platform. If there is none, it builds from source, which can take many minutes.
+To prevent a build, add `--binary-only`.
+
+## Commands that do not do what they seem to do
+
+- **`pvx prove`, `pvx perl`, `pvx -w`:** These fail with "Unknown shorthand flag".
+  With `pvx -- prove -lr t/`, the command runs, but possibly with the system perl
+  and without the modules of the project.
+- **`pvm test t/some.t`:** The argument is a pattern for a file name in `t/`, not
+  a path. This command prints "No tests found" and exits with 0, as if the tests
+  passed. Use `prove` for one file.
+- **`PVM_PERL_VERSION=<version> pvm test`:** `pvm test` ignores this variable.
+- **`pvm module list`:** It can fail, or not list modules that are installed. To
+  find out if a module is installed, load it.
+
+## Limits of PVM 1.0.0-rc78 and earlier
+
+- **The versions in cpanfile are ignored.** PVM installs the latest release of
+  each module.
+- **`requires 'perl'` in cpanfile makes `pvm module install` report a failure.**
+  PVM installs the other modules. If "perl" is the only failure, continue, and
+  load each module to make sure.
+- **`pvm module sync` writes a `cpanfile.snapshot` that is not true.** Its versions
+  are not the installed versions. Do not commit it, and do not install from it.

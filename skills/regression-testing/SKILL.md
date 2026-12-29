@@ -9,20 +9,26 @@ I'm using the perl-development:regression-testing skill to test across Perl vers
 
 Include `perl-development:require-toolchain` to make sure that a backend is configured.
 
-This skill requires PVM. Its binary cache holds compiled Perl binaries that
-download in seconds, and this makes a 7-version matrix practical. Perlbrew and
-plenv must compile each version from source (30-60 minutes per version).
+This skill requires PVM. PVM downloads a compiled perl in seconds when there is one
+for the platform. If there is none, it compiles that version from source, which can
+take 30-60 minutes. PVM 1.0.0-rc78 has compiled perls for 5.44.0, 5.42.0, 5.40.2 and
+5.38.0 on Linux (amd64) and macOS (arm64).
+
+Before you install a matrix, find out which versions need a build. Tell the user
+how many there are, and ask if you should continue.
 
 ## Named Matrices
 
 | Matrix | Versions | Justification |
 |---|---|---|
 | `pvm-legacy` | 5.26, 5.32 | RHEL 8 (until 2029), RHEL 9 / AL2023 (until 2032) |
-| `pvm-stable` | 5.34, 5.36, 5.38 | Ubuntu 22.04, Debian 12, Ubuntu 24.04 |
-| `pvm-current` | 5.40, 5.42 | RHEL 10, Debian 13, Docker, Lambda |
-| `pvm-modern` | 5.32-5.42 | Broad compatibility excluding RHEL 8 |
-| `pvm-full` | 5.26-5.42 (all 7) | Maximum production coverage |
-| `pvm-toolchain` | all 7 | CPAN distribution releases |
+| `pvm-stable` | 5.34, 5.36, 5.38, 5.40 | Ubuntu 22.04, Debian 12, Ubuntu 24.04, RHEL 10, Debian 13 |
+| `pvm-current` | 5.42, 5.44 | Upstream maintained |
+| `pvm-modern` | 5.32-5.44 | Broad compatibility excluding RHEL 8 |
+| `pvm-full` | 5.26-5.44 (all 8) | Maximum production coverage |
+| `pvm-toolchain` | all 8 | CPAN distribution releases |
+
+These names are for you and the user. They are not a feature of PVM.
 
 ## Version Justifications
 
@@ -34,42 +40,55 @@ plenv must compile each version from source (30-60 minutes per version).
 | 5.36 | Debian 12 Bookworm | June 2028 |
 | 5.38 | Ubuntu 24.04, Alpine 3.20, WSL default | 2029 std / 2036 ESM |
 | 5.40 | RHEL 10, Debian 13, Docker maintained | ~2035 |
-| 5.42 | Docker latest, Alpine 3.23, Lambda layers | Upstream current |
+| 5.42 | Docker, Alpine 3.23, Lambda layers | Upstream maintained |
+| 5.44 | Upstream release of 2026 | Upstream current |
 
 The matrices do not include 5.28 and 5.30. No major distribution supplies them in
 active support.
 
-When **Perl 5.44** is available (~July 2026), change `pvm-current` to
-`[5.42, 5.44]` and move 5.40 to `pvm-stable`.
-
 ## Workflow
 
-```bash
-# Install matrix (minutes via binary cache)
-pvm install 5.26.3 5.32.1 5.34.4 5.36.3 5.38.4 5.40.2 5.42.0
+Install each version of the matrix:
 
-# Run
-for version in 5.26.3 5.32.1 5.34.4 5.36.3 5.38.4 5.40.2 5.42.0; do
-    result=$(PVM_PERL_VERSION=$version pvx prove -lr t/ 2>&1 | tail -1)
-    echo "$version: $result"
+```bash
+for version in 5.40.2 5.42.0 5.44.0; do command pvm install "$version"; done
+```
+
+Then run the tests with each version:
+
+```bash
+for version in 5.40.2 5.42.0 5.44.0; do
+    PERL=$(command pvm perl resolve "$version" 2>/dev/null | sed -n 's/.*Path: //p')
+    if [ -z "$PERL" ] || [ "$("$PERL" -e 'printf "%vd", $^V')" != "$version" ]; then
+        echo "$version: not installed"
+        continue
+    fi
+    lib="$PWD/local-$version"
+    PVM_PERL_VERSION=$version command pvm module install --notest --install-dir "$lib" >"$lib.log" 2>&1 ||
+        echo "$version: some modules did not install, see $lib.log"
+    if PERL5LIB="$lib/lib/perl5" "$PERL" -S prove -lr t/ >"$lib.out" 2>&1; then
+        echo "$version: PASS"
+    else
+        echo "$version: FAIL, see $lib.out"
+    fi
 done
 ```
 
+- **Each version has its own `local-<version>/` directory.** A compiled module works
+  only with the perl that it was built for.
+- **The script compares the version before it runs the tests.** PVM can give a
+  different perl for a version that is not installed.
+- **Do not use `PVM_PERL_VERSION=<version> pvx prove`.** It does not run the tests with
+  that version.
+
+Add `local-*` to `.gitignore`. "Not installed" is not a pass. Report it to the user.
+
 ## Failure Triage
 
-1. **Isolate:** `PVM_PERL_VERSION=5.32.1 pvx prove -lv t/failing.t`
-2. **Parse:** `psc parse lib/Affected.pm`
+1. **Isolate:** Run the test that failed alone, with the `PERL` and `PERL5LIB` of that
+   version: `"$PERL" -S prove -lv t/failing.t`
+2. **Check the syntax:** `"$PERL" -Ilib -wc lib/Affected.pm`
 3. **Classify:**
    - **Syntax incompatibility:** The feature is not available in that version.
    - **Missing module:** The module is not in core (`corelist <Module>`).
    - **Logic failure:** This is an actual bug, and does not depend on the version.
-
-## Matrix Config (.pvm/pvm.toml)
-
-```toml
-[regression]
-default_matrix = "pvm-modern"
-
-[regression.custom]
-versions = ["5.32.1", "5.38.2", "5.42.0"]
-```

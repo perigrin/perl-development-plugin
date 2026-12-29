@@ -35,8 +35,8 @@ If you find no backend, or the signs are not clear, ask:
 
 Give all of this phase to the skill for the selected backend:
 
-- **PVM selected:** Invoke `perl-development:using-pvm`. It installs PVM if necessary,
-  checks the PATH, creates the symlinks, and verifies the result.
+- **PVM selected:** Invoke `perl-development:using-pvm`. It installs PVM if necessary
+  and verifies the result.
 - **plenv selected:** The skill `perl-development:using-plenv` is not in v0.1, so do not
   invoke it. Explain this to the user, and offer PVM or custom instead.
 - **perlbrew selected:** The skill `perl-development:using-perlbrew` is not in v0.1, so do
@@ -50,7 +50,7 @@ Look for `.perl-version`. If it is absent:
 
 1. Search for `use VERSION` in the existing `.pm` or `.pl` files.
 2. If you find none, ask the user which Perl version to target.
-3. Install that version if necessary. `perl-development:using-pvm` does this with `pvm install`.
+3. Install that version if necessary. `perl-development:using-pvm` does this with `command pvm install`.
 4. Write `.perl-version`.
 
 ## Phase 4: Dependency File Setup
@@ -83,7 +83,7 @@ If CLAUDE.md does not contain the Perl development block, append it:
 Before writing Perl code, detect the active version:
 
 1. Read `.perl-version` if present
-2. Run `pvm current` (or backend equivalent) if absent
+2. Run `command pvm current` (or backend equivalent) if absent
 3. Check for `use VERSION` in existing source files
 
 Select the appropriate writing skill:

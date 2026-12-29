@@ -25,7 +25,7 @@ If `perl-development:require-toolchain` identified a backend, use its command:
 
 | Backend | Command |
 |---|---|
-| PVM | `pvm current` |
+| PVM | `command pvm current` |
 | custom | Use the "Current version" entry from the capability table in CLAUDE.md |
 
 ### 3. Scan `use VERSION` in source files
