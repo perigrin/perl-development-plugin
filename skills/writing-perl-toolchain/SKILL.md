@@ -1,14 +1,13 @@
 ---
 name: writing-perl-toolchain
-description: Write broadly compatible Perl for CPAN distributions and toolchain modules targeting Perl 5.20+ — conservative features, maximum portability
-trigger: When perl:detect-version identifies < 5.36, or the project is a CPAN distribution
+description: Write broadly compatible Perl for CPAN distributions and toolchain modules targeting Perl 5.20+ — conservative features, maximum portability. Use when perl-development:detect-version identifies < 5.36, or the project is a CPAN distribution
 ---
 
-I'm using the perl:write-toolchain skill to write broadly compatible Perl code.
+I'm using the perl-development:writing-perl-toolchain skill to write broadly compatible Perl code.
 
 ## Prerequisites
 
-Include `perl:require-toolchain` to make sure that a backend is configured.
+Include `perl-development:require-toolchain` to make sure that a backend is configured.
 
 ## Standard Boilerplate
 

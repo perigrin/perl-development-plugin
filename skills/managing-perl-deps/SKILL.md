@@ -1,14 +1,13 @@
 ---
 name: managing-perl-deps
-description: Install and manage CPAN dependencies via cpanfile and PVM module commands
-trigger: When installing, updating, or managing Perl module dependencies
+description: Install and manage CPAN dependencies via cpanfile and PVM module commands. Use when installing, updating, or managing Perl module dependencies
 ---
 
-I'm using the perl:manage-deps skill to manage Perl dependencies.
+I'm using the perl-development:managing-perl-deps skill to manage Perl dependencies.
 
 ## Prerequisites
 
-Include `perl:require-toolchain` to make sure that a backend is configured.
+Include `perl-development:require-toolchain` to make sure that a backend is configured.
 
 ## PVM Module Commands
 

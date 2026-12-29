@@ -3,7 +3,7 @@ name: detect-version
 description: Detect the active Perl version from more than one source and return the recommended writing skill. Users do not invoke it directly.
 ---
 
-# perl:detect-version
+# perl-development:detect-version
 
 Detect the active Perl version for the current project. Users do not invoke
 this skill directly. `write-perl.md` and other skills that need version-aware
@@ -21,7 +21,7 @@ intentional.
 
 ### 2. Run the backend's "current version" command
 
-If `perl:require-toolchain` identified a backend, use its command:
+If `perl-development:require-toolchain` identified a backend, use its command:
 
 | Backend | Command |
 |---|---|
@@ -68,13 +68,13 @@ methods) breaks compatibility when the project targets 5.40.
 
 | Version range | Skill | Notes |
 |---|---|---|
-| 5.44.x | `perl:write-5.44` | Named signature parameters, ref-alias `foreach` |
-| 5.42.x | `perl:write-5.42` | `:writer`, lexical methods, `use utf8` required |
-| 5.40.x | `perl:write-5.40` | Minimum reliable `feature 'class'` |
-| 5.38.x | `perl:write-5.38` | `Feature::Compat::Class`, explicit builtins |
-| 5.36.x | `perl:write-5.36` | Signatures stable, no native class |
-| < 5.36 or CPAN dist | `perl:write-toolchain` | Broad compatibility 5.20+ |
-| Unknown | Ask. Use `perl:write-5.44` as the default if the user confirms | |
+| 5.44.x | `perl-development:writing-perl-5-44` | Named signature parameters, ref-alias `foreach` |
+| 5.42.x | `perl-development:writing-perl-5-42` | `:writer`, lexical methods, `use utf8` required |
+| 5.40.x | `perl-development:writing-perl-5-40` | Minimum reliable `feature 'class'` |
+| 5.38.x | `perl-development:writing-perl-5-38` | `Feature::Compat::Class`, explicit builtins |
+| 5.36.x | `perl-development:writing-perl-5-36` | Signatures stable, no native class |
+| < 5.36 or CPAN dist | `perl-development:writing-perl-toolchain` | Broad compatibility 5.20+ |
+| Unknown | Ask. Use `perl-development:writing-perl-5-44` as the default if the user confirms | |
 
 ## Return Value
 
@@ -82,4 +82,4 @@ This skill returns three pieces of information to the skill that called it:
 
 1. **Version string**, for example `5.42.0`
 2. **Detection source**, for example `.perl-version`, `pvm current`, or `use VERSION scan`
-3. **Recommended skill name**, for example `perl:write-5.42`
+3. **Recommended skill name**, for example `perl-development:writing-perl-5-42`

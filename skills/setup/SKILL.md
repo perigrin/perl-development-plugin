@@ -1,10 +1,9 @@
 ---
 name: setup
-description: Prepare a Perl project for agentic development. Covers toolchain selection, version setup, the dependency file, CLAUDE.md injection, and legacy skill migration
-trigger: User says "set up Perl", "initialize this Perl project", or any skill fails because no toolchain is configured
+description: Prepare a Perl project for agentic development. Covers toolchain selection, version setup, the dependency file, CLAUDE.md injection, and legacy skill migration. Use when the user says "set up Perl" or "initialize this Perl project", or when any skill fails because no toolchain is configured
 ---
 
-# perl:setup
+# perl-development:setup
 
 Configure a Perl project for agentic development with the perl-development
 plugin.
@@ -36,13 +35,13 @@ If you find no backend, or the signs are not clear, ask:
 
 Give all of this phase to the skill for the selected backend:
 
-- **PVM selected:** Invoke `perl:using-pvm`. It installs PVM if necessary,
+- **PVM selected:** Invoke `perl-development:using-pvm`. It installs PVM if necessary,
   checks the PATH, creates the symlinks, and verifies the result.
-- **plenv selected:** The skill `perl:using-plenv` is not in v0.1, so do not
+- **plenv selected:** The skill `perl-development:using-plenv` is not in v0.1, so do not
   invoke it. Explain this to the user, and offer PVM or custom instead.
-- **perlbrew selected:** The skill `perl:using-perlbrew` is not in v0.1, so do
+- **perlbrew selected:** The skill `perl-development:using-perlbrew` is not in v0.1, so do
   not invoke it. Explain this to the user, and offer PVM or custom instead.
-- **Other:** Invoke `perl:using-custom`. Ask the user to fill in the capability
+- **Other:** Invoke `perl-development:using-custom`. Ask the user to fill in the capability
   table.
 
 ## Phase 3: Perl Version Setup
@@ -51,7 +50,7 @@ Look for `.perl-version`. If it is absent:
 
 1. Search for `use VERSION` in the existing `.pm` or `.pl` files.
 2. If you find none, ask the user which Perl version to target.
-3. Install that version if necessary. `perl:using-pvm` does this with `pvm install`.
+3. Install that version if necessary. `perl-development:using-pvm` does this with `pvm install`.
 4. Write `.perl-version`.
 
 ## Phase 4: Dependency File Setup
@@ -77,7 +76,7 @@ If CLAUDE.md does not contain the Perl development block, append it:
 ## Perl Development
 
 <!-- Backend: pvm -->
-<!-- Include the perl:using-pvm skill for toolchain commands -->
+<!-- Include the perl-development:using-pvm skill for toolchain commands -->
 
 ### Version Detection
 
@@ -88,15 +87,15 @@ Before writing Perl code, detect the active version:
 3. Check for `use VERSION` in existing source files
 
 Select the appropriate writing skill:
-- Perl 5.42.x -> `perl:write-5.42`
-- Perl 5.40.x -> `perl:write-5.40`
-- Perl 5.38.x -> `perl:write-5.38`
-- Perl 5.36.x -> `perl:write-5.36`
-- Perl 5.20-5.34 or CPAN dist -> `perl:write-toolchain`
+- Perl 5.42.x -> `perl-development:writing-perl-5-42`
+- Perl 5.40.x -> `perl-development:writing-perl-5-40`
+- Perl 5.38.x -> `perl-development:writing-perl-5-38`
+- Perl 5.36.x -> `perl-development:writing-perl-5-36`
+- Perl 5.20-5.34 or CPAN dist -> `perl-development:writing-perl-toolchain`
 ```
 
 A machine can read the `<!-- Backend: pvm -->` comment.
-`perl:require-toolchain` reads it to find which capability map to include.
+`perl-development:require-toolchain` reads it to find which capability map to include.
 
 ## Phase 6: Migrate from Superpowers Writing Skills
 
