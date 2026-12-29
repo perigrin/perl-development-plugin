@@ -21,8 +21,8 @@ Include `perl:require-toolchain` to make sure that a backend is configured.
 
 `Test::Mojo` is the test tool that the Mojolicious project maintains, and it comes
 with the framework. Prefer it to third-party alternatives such as
-`Test2::MojoX` (last updated 2021). If the project already uses `Test2::MojoX`,
-you can continue to use that.
+`Test2::MojoX` (last updated 2021). This preference does not apply if the project
+already uses one of those alternatives.
 
 ## Standard Patterns
 

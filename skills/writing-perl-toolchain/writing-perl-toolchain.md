@@ -33,7 +33,7 @@ If you use signatures on < 5.36, add `no warnings 'experimental::signatures'`.
   `corelist <Module>`.
 - **Test2::V0 is acceptable.** It is not a core module, but it supports Perl
   5.8.1+.
-- **Use Feature::Compat::Class for class syntax.** It works on 5.14+ with the
+- **Feature::Compat::Class is the option for class syntax.** It works on 5.14+ with the
   Object::Pad polyfill. Use it only for < 5.38 targets. 5.40+ should use native
   class.
 - **Prefer core modules**, for example `Scalar::Util`, `List::Util`, `File::Spec`,
@@ -101,7 +101,7 @@ dependencies.
 
 ## Distribution Build Systems
 
-- **Dist::Zilla** has all the features and many plugins. Its configuration is in `dist.ini`.
+- **Dist::Zilla** has many features and many plugins. Its configuration is in `dist.ini`.
 - **Minilla** is minimal and prefers convention to configuration. Its configuration is in `minil.toml`.
 - **ExtUtils::MakeMaker** is a core module and has maximum compatibility.
 - **Module::Build** is core (deprecated in newer Perls).

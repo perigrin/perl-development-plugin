@@ -105,7 +105,7 @@ Do not continue without a report.
 
 ## Capability Map
 
-After you install PVM, use these commands:
+When PVM is installed, use these commands:
 
 | Capability | Command |
 |---|---|

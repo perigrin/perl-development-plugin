@@ -25,11 +25,11 @@ use utf8;
 `source::encoding 'ascii'`, and the `:5.40` builtin bundle.
 
 Always add `use utf8`. Without it, a non-ASCII character in a source file causes
-a compile error. Perl does not check `perl -e` one-liners for this, so do the
-test in a file.
+a compile error. Perl does not check `perl -e` one-liners for this. To test for
+this error, put the code in a file.
 
-The `:5.44` feature bundle is identical to `:5.42`. All that follows works on
-5.42, but not the sections with the mark **(5.44)**.
+The `:5.44` feature bundle is identical to `:5.42`. Everything below
+works on 5.42, except the sections marked **(5.44)**.
 
 ## Key Features
 
@@ -142,7 +142,7 @@ my @slice = $hashref->@{qw(foo bar)};
 ```
 
 Signatures are stable. `try`/`catch` is stable, but `finally` is still
-experimental. Use postfix dereference everywhere.
+experimental. Use postfix dereference consistently.
 
 ## Disabled by the Bundle
 
@@ -153,7 +153,8 @@ again: `smartmatch` (`~~` is a syntax error),
 
 ## Changes in 5.44 That Can Break Code
 
-These changes apply for each `use VERSION` that the code can declare:
+These changes apply to all code that runs on 5.44. The `use VERSION` that the code
+declares has no effect on them:
 
 - A `goto` from outside into a loop or block is fatal.
 - Under `/xx`, an unescaped `#` or a literal vertical space inside `[...]` is deprecated. Write `\#` and `\n`.

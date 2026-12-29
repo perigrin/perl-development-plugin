@@ -74,7 +74,7 @@ and methods.
 
 ## Postfix Dereferencing
 
-Postfix dereference is stable. Use `$ref->@*` everywhere.
+Postfix dereference is stable. Use `$ref->@*` consistently.
 
 ## What NOT to Do
 

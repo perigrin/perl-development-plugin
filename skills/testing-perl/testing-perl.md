@@ -46,7 +46,7 @@ pvx yath t/                         # Alternative runner
 
 1. Write a test that fails.
 2. Write the minimum implementation that makes the test pass.
-3. Run the test. It must pass.
+3. Run the test, and expect it to pass.
 4. Refactor.
 5. Run the full suite.
 
@@ -60,7 +60,7 @@ that represents production.
 
 ## Types of testing, and when it is acceptable to run what
 
-Unit/structural tests exercise the function of specified subs in specified Perl modules.
+Unit/structural tests exercise the function of particular subs in particular Perl modules.
 Integration/acceptance tests do the same, but they do not mock anything external to the sub that they test.
 
 If a test is not a unit/structural test, put it behind a check of the AUTHOR\_TESTING or RELEASE\_TESTING environment variable.
