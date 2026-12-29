@@ -29,6 +29,7 @@ a specific Perl development task correctly.
 - Writing skills are version-specific — the `write-perl.md` command dispatches
 - Test2::V0 everywhere — never Test::More in new code
 - Real-data tests, not toy examples
+- Skills are written in Simplified Technical English; the rules are in CONTRIBUTING.md
 
 ## Related Projects
 

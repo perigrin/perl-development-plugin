@@ -57,6 +57,43 @@ Skills follow these conventions:
 - **Prerequisites:** Runtime skills include `perl:require-toolchain` to verify a backend is configured
 - **Version-aware:** Writing skills are version-specific; the `write-perl.md` command handles dispatch
 
+## Simplified Technical English
+
+Every file under `skills/`, and `commands/write-perl.md`, is written in
+Simplified Technical English (ASD-STE100). An agent reads a skill as
+instructions, and STE was made for instructions that a reader must follow
+exactly. The rules are those of
+[crochet](https://github.com/perigrin/crochet/blob/pu/docs/contributing/coding-conventions.md#simplified-technical-english).
+
+Apply these rules to the prose:
+
+- Write one instruction in each sentence. Use the imperative for an
+  instruction: "Run the tests", not "The tests should be run". Do not use it
+  for a description.
+- Keep a recommendation a recommendation. Where the text says "should", do not
+  make it "must", and do not turn an example into a required list.
+- Keep a procedural sentence to 20 words or fewer, and a descriptive sentence
+  to 25 words or fewer.
+- Use the active voice. Use the simple tenses: present, past and future.
+- Give each paragraph one topic, in six sentences or fewer.
+- Use a numbered list for steps that occur in sequence.
+- Use one word for one meaning. When perl or PVM has a name for a thing, always
+  use that name.
+- Keep the articles ("a", "the").
+- Put a warning before the step it applies to, as a separate sentence that
+  starts with **Warning** or **Caution**.
+
+These do not change:
+
+- Commands, code spans and fenced blocks. An agent uses them as written.
+- Headings. Other files can refer to them.
+- The questions and messages in block quotes. The user sees that text.
+- Frontmatter keys other than `description`.
+
+A rewrite must not change what a skill tells an agent to do. When a sentence
+cannot be made STE without a loss of meaning, keep the meaning. Nothing checks
+STE mechanically, so read for it in review.
+
 ## Testing Skills
 
 Skills are tested by invoking them against the four validation repositories:
