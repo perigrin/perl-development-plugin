@@ -63,6 +63,28 @@ memory first.
 A `state` variable belongs to the sub. All objects of the class share it, so the
 second object gets the answer of the first. Use a field.
 
+### Do not give a parameter its default with `=`
+
+`=` applies only when the argument is missing. A caller that passes `undef` gets
+`undef`. Use `//=`, which applies to the two cases:
+
+```perl
+sub connect_to ($host, $timeout = 30)   { ... }   # Wrong: connect_to($h, undef) has no timeout
+sub connect_to ($host, $timeout //= 30) { ... }   # Right
+```
+
+Use `=` only when `undef` is a value that the caller can mean. `||=` also
+replaces `0` and the empty string, so it is seldom right.
+
+`//=` in a signature needs 5.38. On 5.36, set the default in the body:
+
+```perl
+sub connect_to ($host, $timeout = undef) {
+    $timeout //= 30;
+    ...
+}
+```
+
 ### Do not call a `my sub` by its name inside itself
 
 The name does not exist until the definition ends, so the call dies. Use
@@ -155,10 +177,6 @@ parent whose `fork` failed can run the code of the child. Write
 
 ## Strings, Numbers and Regexes
 
-- **Do not use `=` for a default that must replace `undef`.** In a signature,
-  `$x = 5` applies only when the argument is missing. On 5.38 and later, `$x //= 5`
-  also replaces `undef`. On 5.36 that is a syntax error, so write `$x //= 5;` in the
-  body.
 - **Do not use `sleep` for less than a second.** It drops the fraction, so
   `sleep 0.5` does not wait. Use `Time::HiRes::sleep(0.5)`.
 - **Do not read `$1` before you know that the match succeeded.** After a match

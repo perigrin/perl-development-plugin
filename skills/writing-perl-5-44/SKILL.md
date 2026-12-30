@@ -102,7 +102,7 @@ class Counter {
 ```perl
 use experimental 'signature_named_parameters';
 
-sub open_db ($host, :$port = 5432, :$timeout = 30) { ... }
+sub open_db ($host, :$port //= 5432, :$timeout //= 30) { ... }
 
 open_db('db.local', timeout => 5);
 ```
@@ -134,7 +134,7 @@ These are still experimental, and need `use builtin qw(...)`: `is_bool`, `inf`, 
 ### Signatures, try/catch, Postfix Dereferencing
 
 ```perl
-method process ($input, $options = {}) {
+method process ($input, $options //= {}) {
     try { ... }
     catch ($e) { ... }
 }
