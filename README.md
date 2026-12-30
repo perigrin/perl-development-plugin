@@ -41,6 +41,7 @@ can use a command.
 | `writing-perl-5-38` | `/perl-development:write-perl` (dispatched) | Perl 5.38 |
 | `writing-perl-5-36` | `/perl-development:write-perl` (dispatched) | Perl 5.36 |
 | `writing-perl-toolchain` | `/perl-development:write-perl` (dispatched) | CPAN / toolchain 5.20+ |
+| `writing-perl-traps` | (included) | What not to write, on every version |
 | `testing-perl` | `/perl-development:test-perl` | Test2::V0, prove, real-data testing |
 | `testing-mojolicious` | `/perl-development:test-mojolicious` | Test::Mojo |
 | `debugging-perl` | `/perl-development:debug-perl` | Source analysis, debugging |

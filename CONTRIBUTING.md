@@ -23,6 +23,7 @@ skills/
   writing-perl-5-38/    Perl 5.38 code generation
   writing-perl-5-36/    Perl 5.36 code generation
   writing-perl-toolchain/  CPAN/toolchain code targeting 5.20+
+  writing-perl-traps/   what not to write, included by each writing-perl skill
   testing-perl/         Test2::V0 testing patterns
   testing-mojolicious/  Mojolicious-specific testing (Test::Mojo, Test2::MojoX)
   debugging-perl/       systematic debugging with PSC and toolchain
