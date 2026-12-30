@@ -9,6 +9,9 @@ I'm using the perl-development:writing-perl-5-42 skill to write modern Perl code
 
 Include `perl-development:require-toolchain` to make sure that a backend is configured.
 
+Include `perl-development:writing-perl-traps`, and read its full list before you write
+code. The traps are the same on every version.
+
 ## Standard Boilerplate
 
 ```perl

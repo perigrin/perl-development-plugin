@@ -42,6 +42,8 @@ theme = core
 
 ## What to Flag
 
+Include `perl-development:writing-perl-traps`, and flag each trap that it lists.
+
 The idioms to flag depend on the Perl version that the project targets. Flag
 these patterns:
 
@@ -55,3 +57,6 @@ these patterns:
 | `Feature::Compat::Class` | 5.40+ code | Use native `feature 'class'` |
 | Operator overloading | Performance-sensitive paths | Prefer explicit methods |
 | `@$ref` dereferencing | 5.20+ | Use `$ref->@*` |
+| `$a` or `$b` outside a `sort` block | Any version | Use other names |
+| `return undef` | Any version | Use a bare `return` |
+| `eval { }` with `$@` | 5.36+ | Use `try`/`catch` |

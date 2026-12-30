@@ -9,6 +9,9 @@ I'm using the perl-development:writing-perl-5-44 skill to write modern Perl code
 
 Include `perl-development:require-toolchain` to make sure that a backend is configured.
 
+Include `perl-development:writing-perl-traps`, and read its full list before you write
+code. The traps are the same on every version.
+
 If 5.44 is not installed, ask the user before you install it. Use the "Install
 latest stable" capability of the backend. That capability can build Perl from
 source when there is no binary.
