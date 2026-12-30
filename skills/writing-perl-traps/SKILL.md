@@ -136,11 +136,31 @@ open my $fh, '<:encoding(UTF-8)', $path or die "Cannot open $path: $!";
 
 - Use the form with three arguments.
 - Write the encoding. Without it, `length` counts bytes and not characters.
+- Check `close` on a file that you wrote. A full disk can show only there. A lexical
+  handle that you only read closes itself, so do not write a `close` for it.
 - Do not test a file with `-e` or `-r` before you open it. The file can change
   between the two. Open it, and read `$!` if that fails.
 
+### Do not use `die` for a mistake of the caller
+
+`die` gives the line in your module. `croak`, from `Carp`, gives the line of the
+code that called it. Use `croak` for a bad argument, and `die` for a failure of your
+own code.
+
+### Do not forget that `fork` can fail
+
+`fork` returns `undef` when it fails, and `0` in the child. The two are false, so a
+parent whose `fork` failed can run the code of the child. Write
+`my $pid = fork // die "Cannot fork: $!";`.
+
 ## Strings, Numbers and Regexes
 
+- **Do not use `=` for a default that must replace `undef`.** In a signature,
+  `$x = 5` applies only when the argument is missing. On 5.38 and later, `$x //= 5`
+  also replaces `undef`. On 5.36 that is a syntax error, so write `$x //= 5;` in the
+  body.
+- **Do not use `sleep` for less than a second.** It drops the fraction, so
+  `sleep 0.5` does not wait. Use `Time::HiRes::sleep(0.5)`.
 - **Do not read `$1` before you know that the match succeeded.** After a match
   that fails, `$1` keeps the value of an earlier match. Write
   `if ($line =~ /id=([0-9]+)/) { ... $1 ... }`, or

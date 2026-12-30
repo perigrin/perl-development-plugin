@@ -39,11 +39,44 @@ done_testing;
 ```bash
 PERL=$(command pvm perl resolve 2>/dev/null | sed -n 's/.*Path: //p')
 export PERL5LIB="$PWD/local/lib/perl5"
-"$PERL" -S prove -lr t/                    # Run all tests
+export AUTHOR_TESTING=1
+"$PERL" -S prove --timer -j8 -lr t/        # Run all tests
 "$PERL" -S prove -lv t/unit/specific.t     # Run one test verbose
 ```
 
-Read the number of tests in the output. A run that finds no tests is not a pass.
+- **Set `AUTHOR_TESTING=1`.** Without it, the author tests are skipped, and the run
+  still exits with 0.
+- **Read the number of tests in the output.** A run that finds no tests is not a pass.
+  `Result: NOTESTS` also exits with 0.
+- **Use `--timer`.** It shows the time of each file, so a slow test is visible.
+- **Use `-l`, so that the tests load the `lib/` of the project** and not an installed copy.
+
+### Give each run a time limit
+
+A run that goes past its limit is a failure. The usual cause is a test that hangs,
+or a child process that did not end. Do not wait for it, and do not raise the limit
+first.
+
+On Linux, use `timeout 300 <command>`. macOS has no `timeout`, so use the limit of
+the tool that runs the command. After you stop a run, look for test processes that
+are still there, and stop them.
+
+### Test the build before you release
+
+`prove -l` loads `lib/`. `make test` loads `blib/lib`, as CPAN clients and CPAN
+Testers do. A test that expects the path `lib/` passes the first and fails the
+second. For a CPAN distribution, or a change to how modules are loaded, also run:
+
+```bash
+"$PERL" Makefile.PL && make && make test
+```
+
+### Read the CPAN Testers reports
+
+For a distribution on CPAN, CPAN Testers has results from other systems and perls.
+It has a public MCP server, `https://mcp.cpantesters.org`, with
+`list_reports_by_dist`, `list_dists_by_author` and `read_report`. Put the failures
+in groups by perl, by system and by message before you read one in full.
 
 ## TDD Workflow
 
@@ -67,6 +100,7 @@ Unit/structural tests exercise the function of particular subs in particular Per
 Integration/acceptance tests do the same, but they do not mock anything external to the sub that they test.
 
 If a test is not a unit/structural test, put it behind a check of the AUTHOR\_TESTING or RELEASE\_TESTING environment variable.
+Then set that variable in your own runs, or the test never runs.
 
 ## Mocking, Faking and Scoping
 
@@ -99,7 +133,7 @@ After each significant implementation phase, run three review agents in parallel
 
 | Test::More | Test2::V0 |
 |---|---|
-| `is_deeply($a, $b)` | `is($a, $b)` |
+| `is_deeply($got, $expected)` | `is($got, $expected)` |
 | `isa_ok($obj, 'Class')` | `isa_ok($obj, ['Class'], 'message')` |
 | `plan tests => N` | Remove; keep `done_testing` |
 | `use Test::Exception` | Built-in: `dies`, `lives` |
