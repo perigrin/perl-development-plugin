@@ -104,8 +104,18 @@ dependencies.
 
 ## Errors
 
-`try`/`catch` is not available before 5.34. Use `eval { ...; 1 } or do { ... }`, as
-`perl-development:writing-perl-traps` shows. It needs no dependency.
+`try`/`catch` is not available before 5.34. For older targets, end an `eval` block
+with a true value and test that. Do not test `$@`. This needs no dependency:
+
+```perl
+eval { load($path); 1 } or do {
+    my $error = $@ || 'unknown error';
+    die "Cannot load $path: $error";
+};
+```
+
+If the project already depends on `Try::Tiny`, that is also acceptable. When the
+oldest target is 5.34 or later, use `try`/`catch`.
 
 ## Module Layout
 
