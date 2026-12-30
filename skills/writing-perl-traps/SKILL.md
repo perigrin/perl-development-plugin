@@ -104,29 +104,22 @@ return @sorted;
 
 ### Do not use `eval { }` and `$@` to catch an error
 
-Use `try`/`catch`. A `return` in an `eval` block leaves only the block. A
-`return` in a `try` block returns from the sub.
+`try` and `catch` are keywords of Perl. Use them. A `return` in an `eval` block
+leaves only the block. A `return` in a `try` block returns from the sub.
 
 ```perl
 try { return load($path) }
 catch ($e) { die "Cannot load $path: $e" }
 ```
 
-| Version | What to add |
-|---|---|
-| 5.40 and later | Nothing. The bundle enables it |
-| 5.36, 5.38 | `use experimental 'try';` |
-| 5.34 and earlier | Use `Try::Tiny`, or the form below |
+On 5.40 and later, `use VERSION` enables them. On 5.36 and 5.38, add
+`use experimental 'try';`.
 
-Where a dependency is not acceptable, such as in a CPAN toolchain module, end the
-block with a true value and test that. Do not test `$@`.
+Do not add `Try::Tiny` or `TryCatch` for this. In code that already uses
+`Try::Tiny`, remember that a `return` in its `try` block leaves only the block.
 
-```perl
-eval { load($path); 1 } or do {
-    my $error = $@ || 'unknown error';
-    die "Cannot load $path: $error";
-};
-```
+Code that must also run on a perl older than 5.34 cannot use the keywords. For
+that code, see "Errors" in `perl-development:writing-perl-toolchain`.
 
 ### Do not use string `eval`
 
