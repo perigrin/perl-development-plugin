@@ -50,7 +50,10 @@ On 5.20–5.34, signatures are experimental:
 use feature 'signatures';
 no warnings 'experimental::signatures';
 
-sub process ($input, $options = {}) { ... }
+sub process ($input, $options = undef) {
+    $options //= {};    # `//=` in a signature needs 5.38
+    ...
+}
 ```
 
 On 5.36+, signatures are stable, and cause no experimental warning.

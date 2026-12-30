@@ -106,7 +106,10 @@ sub magnitude ($self) {
 Signatures are stable, and are not experimental. Use them for all subs.
 
 ```perl
-sub process ($input, $options = {}) { ... }
+sub process ($input, $options = undef) {
+    $options //= {};    # `//=` in a signature needs 5.38
+    ...
+}
 ```
 
 ## What NOT to Do

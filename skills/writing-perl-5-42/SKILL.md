@@ -91,7 +91,7 @@ These are available: `true`, `false`, `blessed`, `refaddr`, `reftype`, `ceil`,
 ### Signatures
 
 ```perl
-method process ($input, $options = {}) {
+method process ($input, $options //= {}) {
     ...
 }
 
