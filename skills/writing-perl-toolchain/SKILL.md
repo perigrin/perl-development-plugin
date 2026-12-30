@@ -34,7 +34,7 @@ signatures on < 5.36, add `use feature 'signatures'` and
 
 - **Use as few non-core dependencies as possible.** Before you add one, run
   `corelist <Module>`.
-- **Test2::V0 is acceptable.** It is not a core module, but it supports Perl
+- **Test2::V0 is acceptable.** It is a core module from 5.40, and it supports Perl
   5.8.1+.
 - **Feature::Compat::Class is the option for class syntax.** It works on 5.14+ with the
   Object::Pad polyfill. Use it only for < 5.40 targets. 5.40+ should use native
@@ -101,6 +101,43 @@ done_testing;
 `Test2::V0` supports Perl 5.8.1+ and is the modern standard for tests. Use
 `Test::More` only if the project explicitly requires no non-core test
 dependencies.
+
+## Errors
+
+`try`/`catch` is not available before 5.34. Use `eval { ...; 1 } or do { ... }`, as
+`perl-development:writing-perl-traps` shows. It needs no dependency.
+
+## Module Layout
+
+A module for CPAN needs a version, documentation, and a true value at its end:
+
+```perl
+package My::Module;
+
+use 5.020;
+use strict;
+use warnings;
+
+our $VERSION = '0.001';
+
+...
+
+1;
+
+__END__
+
+=head1 NAME
+
+My::Module - One line that says what it does
+
+=head1 SYNOPSIS
+
+=head1 DESCRIPTION
+
+=head1 METHODS
+
+=cut
+```
 
 ## Distribution Build Systems
 

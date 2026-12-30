@@ -63,6 +63,15 @@ memory first.
 A `state` variable belongs to the sub. All objects of the class share it, so the
 second object gets the answer of the first. Use a field.
 
+### Do not call a `my sub` by its name inside itself
+
+The name does not exist until the definition ends, so the call dies. Use
+`__SUB__`:
+
+```perl
+my sub factorial ($n) { return $n < 2 ? 1 : $n * __SUB__->($n - 1) }
+```
+
 ### Use `local` to change a punctuation variable
 
 `$/ = undef` changes how all later code reads files. Write `local $/;` in the
@@ -107,7 +116,17 @@ catch ($e) { die "Cannot load $path: $e" }
 |---|---|
 | 5.40 and later | Nothing. The bundle enables it |
 | 5.36, 5.38 | `use experimental 'try';` |
-| 5.34 and earlier | Use `Try::Tiny` |
+| 5.34 and earlier | Use `Try::Tiny`, or the form below |
+
+Where a dependency is not acceptable, such as in a CPAN toolchain module, end the
+block with a true value and test that. Do not test `$@`.
+
+```perl
+eval { load($path); 1 } or do {
+    my $error = $@ || 'unknown error';
+    die "Cannot load $path: $error";
+};
+```
 
 ### Do not use string `eval`
 

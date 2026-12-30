@@ -42,7 +42,9 @@ class Point {
 ```
 
 - `:reader` generates a read accessor. It has the name of the field without the `$`.
-- `:writer` generates a write accessor (new in 5.42).
+- `:writer` generates a write accessor, `set_<field>`, which returns the object (new in 5.42).
+- `ADJUST { ... }` runs during construction, after perl initializes the fields. Validate them there.
+- `class Point3D :isa(Point)` inherits. Call the method of the parent with `$self->SUPER::magnitude`.
 - `:param` lets the constructor set the field.
 - `use experimental 'class'` is required until the feature is stable. It enables the feature and suppresses the warning. `no warnings 'experimental::class'` does not enable it.
 - Do NOT use `Feature::Compat::Class`. Native class syntax is correct on 5.42.
